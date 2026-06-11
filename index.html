@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>VideoConsist</title>
-<meta name="description" content="One sentence. Ultra-consistent multi-scene video prompts.">
+<meta name="description" content="One sentence. Ultra-detailed, consistent multi-scene video prompts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +59,6 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0
 .meta-pill{font-size:.72rem;color:var(--text3);background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:6px}
 .meta-pill .label{color:var(--text3)}
 .meta-pill .val{color:var(--text2);font-weight:500;font-family:'JetBrains Mono',monospace;font-size:.7rem}
-/* Consistency Panel */
 .consist-panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:20px;cursor:pointer;transition:all .2s}
 .consist-panel:hover{border-color:var(--border2)}
 .consist-head{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;font-weight:600;color:var(--text)}
@@ -82,11 +81,12 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0
 .scene-copy:hover{border-color:var(--violet);color:var(--violet2)}
 .scene-copy.done{border-color:var(--green);color:var(--green)}
 .scene-body{padding:16px}
-.scene-text{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--text2);line-height:1.75;background:var(--bg);border-radius:10px;padding:14px 16px;border:1px solid var(--border);white-space:pre-wrap;word-break:break-word}
-.neg-prompt{margin-top:10px;padding:10px 14px;background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.15);border-radius:8px;font-size:.7rem;color:var(--text3);font-family:'JetBrains Mono',monospace;line-height:1.6}
+.scene-text{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--text2);line-height:1.8;background:var(--bg);border-radius:10px;padding:14px 16px;border:1px solid var(--border);white-space:pre-wrap;word-break:break-word}
+.word-count{font-size:.6rem;color:var(--text3);text-align:right;margin-top:6px;font-family:'JetBrains Mono',monospace}
+.neg-prompt{margin-top:10px;padding:10px 14px;background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.15);border-radius:8px;font-size:.68rem;color:var(--text3);font-family:'JetBrains Mono',monospace;line-height:1.6}
 .neg-prompt::before{content:'NEGATIVE: ';color:rgba(239,68,68,.6);font-weight:600}
 .copy-bar{position:sticky;bottom:24px;z-index:10;margin-top:24px}
-.copy-all{width:100%;background:var(--text);color:var(--bg);border:none;border-radius:14px;padding:16px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;letter-spacing:-.01em}
+.copy-all{width:100%;background:var(--text);color:var(--bg);border:none;border-radius:14px;padding:16px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit}
 .copy-all:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
 .copy-all:active{transform:translateY(0)}
 .copy-all.done{background:var(--green)}
@@ -101,16 +101,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0
 .loading-dots span:nth-child(2){animation-delay:.15s}
 .loading-dots span:nth-child(3){animation-delay:.3s}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@media(max-width:640px){
-.page{padding:0 16px}
-.hero{padding:56px 0 32px}
-.hero h1{font-size:2rem}
-.chip{font-size:.72rem;padding:5px 11px}
-.scene-text,.neg-prompt{font-size:.7rem;padding:10px 12px}
-.out-header{flex-direction:column;align-items:flex-start}
-.consist-body .lock-row{flex-direction:column;gap:2px}
-.consist-body .lock-label{min-width:auto}
-}
+@media(max-width:640px){.page{padding:0 16px}.hero{padding:56px 0 32px}.hero h1{font-size:2rem}.chip{font-size:.72rem;padding:5px 11px}.scene-text,.neg-prompt{font-size:.68rem;padding:10px 12px}.out-header{flex-direction:column;align-items:flex-start}.consist-body .lock-row{flex-direction:column;gap:2px}.consist-body .lock-label{min-width:auto}}
 </style>
 </head>
 <body>
@@ -119,13 +110,11 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0
     <div class="nav-logo"><div class="dot"></div>VideoConsist</div>
     <div class="nav-links"><a onclick="toggleSettings()">Settings</a></div>
   </nav>
-
   <div class="hero">
-    <div class="hero-tag">10-Layer Consistency Engine</div>
+    <div class="hero-tag">Ultra-Detail Consistency Engine</div>
     <h1>One line.<br><span>Perfect video.</span></h1>
-    <p>Ketik ide sederhana. AI generate prompt video ultra-konsisten dengan 10 layer pengunci.</p>
+    <p>Ketik ide sederhana. Dapatkan prompt video ultra-detail (150-300 kata) dengan 10 layer pengunci konsistensi.</p>
   </div>
-
   <div class="input-area">
     <div class="input-wrap">
       <div class="input-row">
@@ -137,7 +126,6 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0
       <div class="input-hint"><span id="count">0</span><span><kbd>Enter</kbd> to generate</span></div>
     </div>
   </div>
-
   <div class="chips" id="chips">
     <button class="chip" onclick="fill(this)">kucing berjalan di air</button>
     <button class="chip" onclick="fill(this)">astronot di hutan ajaib</button>
@@ -146,14 +134,12 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0
     <button class="chip" onclick="fill(this)">gadis menari sakura</button>
     <button class="chip" onclick="fill(this)">naga terbang gunung</button>
   </div>
-
   <div class="settings" id="settings">
     <div class="sel-wrap"><select class="sel" id="sStyle"><option value="auto">Auto Style</option><option value="cinematic">Cinematic</option><option value="anime">Anime</option><option value="realistic">Realistic</option><option value="3d">3D Render</option><option value="watercolor">Watercolor</option><option value="noir">Film Noir</option><option value="dreamy">Dreamy</option></select></div>
     <div class="sel-wrap"><select class="sel" id="sCount"><option value="4">4 Scenes</option><option value="6" selected>6 Scenes</option><option value="8">8 Scenes</option></select></div>
     <div class="sel-wrap"><select class="sel" id="sRatio"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select></div>
-    <div class="sel-wrap"><select class="sel" id="sModel"><option value="generic">Generic</option><option value="kling">Kling 2.1</option><option value="veo">Veo 3</option><option value="sora">Sora 2</option></select></div>
+    <div class="sel-wrap"><select class="sel" id="sDetail"><option value="ultra" selected>Ultra Detail</option><option value="standard">Standard</option></select></div>
   </div>
-
   <div id="output"></div>
 </div>
 <div class="toast" id="toast"></div>
@@ -166,220 +152,149 @@ function fill(el){inp.value=el.textContent;inp.style.height='auto';inp.style.hei
 function toggleSettings(){$('settings').classList.toggle('visible')}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 
-// ===== 10-LAYER CONSISTENCY ENGINE =====
+// ===== ULTRA-DETAILED CONSISTENCY ENGINE =====
 
-// Layer 1: Character Lock - ultra-detailed subject description
 const SUBJECTS = [
   {m:/kucing|cat/i, name:'Cat',
-   char:'A domestic cat with soft, dense fur in warm orange-tabby pattern with darker brown stripes running along the back and forehead. Bright emerald-green eyes with vertical slit pupils. Small pink nose with subtle whisker dots. White chest patch extending to chin. Medium build, approximately 4kg. Long graceful tail with alternating light and dark rings. Fur catches light with a subtle golden sheen.',
-   neg:'dog, human, bird, lizard, cartoon, unrealistic anatomy, extra limbs, deformed face'},
+   char:'A domestic cat with soft, dense short-to-medium fur in warm orange-tabby pattern with darker brown mackerel stripes running along the back, forehead, and legs. Bright emerald-green eyes with vertical slit pupils catching light with a subtle inner glow. Small triangular pink nose with fine texture and subtle whisker dots on each side. White chest patch extending to chin and inner cheeks. Medium athletic build, approximately 4kg, with visible shoulder blades when moving. Long graceful tail with alternating light and dark bands, tip ending in darker brown. Fur catches natural light with a subtle golden-amber sheen, slightly thicker at the neck ruff. Ears are upright, triangular, with pink inner fur and tufts of white hair at the tips. Paws are compact with retractable claws, pink toe beans visible when stepping. Whiskers are long, white, and highly sensitive, twitching slightly with each movement.',
+   neg:'dog, human, bird, lizard, cartoon, unrealistic anatomy, extra limbs, deformed face, mutated paws, extra tails, wrong eye color'},
   {m:/anjing|dog/i, name:'Dog',
-   char:'A golden retriever with glossy, wavy golden-amber coat. Warm brown eyes with gentle expression. Black nose, slightly wet. Floppy ears with darker golden tips. Broad chest, sturdy build. Tail constantly in gentle wag with feathered fur. Soft undercoat visible at neck ruff.',
-   neg:'cat, human, cartoon, unrealistic anatomy, extra limbs'},
+   char:'A golden retriever with glossy, wavy golden-amber coat that flows in natural layers. Warm brown eyes with gentle, intelligent expression and visible catchlights. Black nose, slightly wet with fine texture. Floppy ears with darker golden tips, hanging naturally. Broad chest with visible muscle definition under fur. Tail constantly in gentle wag with longer feathered fur. Soft cream undercoat visible at neck ruff and chest. Paws are large and round with dark pads.',
+   neg:'cat, human, cartoon, unrealistic anatomy, extra limbs, wrong breed'},
   {m:/astronot|astronaut/i, name:'Astronaut',
-   char:'An astronaut in pristine white EVA spacesuit with subtle blue-grey joint accents. Reflective gold-tinted visor showing distorted environment reflections. NASA-style mission patches on left shoulder. Transparent oxygen tubing along left side. White gloves with textured grip pads. Heavy white boots with grey sole treads. Backpack life-support unit with blinking green LED.',
-   neg:'casual clothes, exposed skin, unrealistic suit, cartoon'},
+   char:'An astronaut in pristine white EVA spacesuit with subtle blue-grey joint accents at elbows and knees. Reflective gold-tinted curved visor showing distorted environment reflections with visible anti-fog coating. NASA-style mission patches on left shoulder and chest. Transparent oxygen tubing running along left side with visible flow indicators. White gloves with textured rubber grip pads on fingers and palm. Heavy white boots with grey rubber sole treads and ankle articulation joints. Backpack life-support unit with blinking green LED indicator and visible heat vents. Suit fabric shows subtle ribbing at joints for flexibility. Helmet has integrated communications headset visible through visor.',
+   neg:'casual clothes, exposed skin, unrealistic suit, cartoon, damaged suit, missing equipment'},
   {m:/naga|dragon/i, name:'Dragon',
-   char:'A majestic Western dragon with iridescent emerald-green scales that shift to darker teal at the belly. Large bat-like wings with translucent membrane showing vein patterns. Glowing amber-gold eyes with reptilian slit pupils. Four curved horns swept back from skull. Smoke wisps curling from nostrils. Powerful muscular forelegs with obsidian-black claws. Tail ending in a leaf-shaped fin.',
-   neg:'wyvern, snake, cartoon, cute, friendly, feathered wings'},
+   char:'A majestic Western dragon with iridescent emerald-green scales covering the body, each scale approximately 2cm with visible individual edges, shifting to darker teal along the belly and inner thighs. Large bat-like wings spanning 6 meters with translucent membrane showing intricate vein patterns and subtle light passing through. Glowing amber-gold eyes with reptilian vertical slit pupils and visible nictitating membrane. Four curved horns swept back from the skull, dark obsidian at base lightening to amber at tips. Smoke wisps continuously curling from nostrils with each breath. Powerful muscular forelegs with obsidian-black curved claws, each finger ending in a 15cm talon. Tail ending in a leaf-shaped fin with the same emerald coloring. Chest scales are slightly larger and thicker, armored-like.',
+   neg:'wyvern, snake, cartoon, cute, friendly, feathered wings, small size, unrealistic proportions'},
   {m:/gadis|girl|wanita|woman/i, name:'Woman',
-   char:'A young Indonesian woman, early 20s, with long straight black hair falling past shoulders, subtle natural highlights. Warm brown eyes, almond-shaped. Light brown skin with natural warmth. Wearing a cream-colored loose-knit sweater over white t-shirt. Silver small hoop earrings. Natural makeup, soft pink lips. Slim build, approximately 160cm tall.',
-   neg:'man, child, cartoon, unrealistic proportions, extra fingers'},
+   char:'A young Indonesian woman, early 20s, with long straight black hair falling past shoulders with subtle natural dark-brown highlights visible in direct light. Warm brown eyes, almond-shaped with natural lashes. Light brown skin with warm undertones, smooth texture. Wearing a cream-colored loose-knit oversized sweater over a white cotton t-shirt visible at the neckline. Small silver hoop earrings catching light. Natural minimal makeup with soft pink-brown lips. Slim build, approximately 160cm, with graceful posture. Hands are slender with short natural nails. Hair has a slight natural wave at the ends.',
+   neg:'man, child, cartoon, unrealistic proportions, extra fingers, deformed hands, wrong skin tone'},
   {m:/pria|man|boy/i, name:'Man',
-   char:'A young Indonesian man, mid-20s, with short tousled dark hair, slightly messy on top. Dark brown eyes, sharp jawline with light stubble. Medium brown skin. Wearing a dark navy denim jacket over black t-shirt. Simple silver chain necklace. Athletic build, approximately 172cm. Natural confident posture.',
-   neg:'woman, child, cartoon, unrealistic proportions'},
+   char:'A young Indonesian man, mid-20s, with short tousled dark hair, slightly longer and messier on top, shorter on sides. Dark brown eyes with sharp focused gaze. Medium brown skin with warm undertones. Strong jawline with light 2-day stubble. Wearing a dark navy denim jacket with visible stitching over a plain black cotton t-shirt. Simple thin silver chain necklace visible at collar. Athletic build, approximately 172cm, with broad shoulders. Natural confident relaxed posture with hands in jacket pockets.',
+   neg:'woman, child, cartoon, unrealistic proportions, wrong ethnicity'},
   {m:/mobil|car/i, name:'Car',
-   char:'A sleek modern sports car with deep midnight-blue metallic paint that shows subtle purple undertones in light. LED daytime running lights in sharp angular design. Chrome window trim. Low-profile tires on 19-inch matte-black alloy wheels with 5-spoke design. Dual exhaust tips. Smooth aerodynamic body lines. Subtle rear spoiler.',
-   neg:'sedan, SUV, truck, cartoon, damaged, dirty'},
+   char:'A sleek modern sports car with deep midnight-blue metallic paint showing subtle purple undertones in direct light, with mirror-like clearcoat reflections. Sharp angular LED daytime running lights in white. Chrome window trim with precise gaps. Low-profile Michelin Pilot Sport tires on 19-inch matte-black multi-spoke alloy wheels. Dual polished stainless steel exhaust tips. Smooth aerodynamic body lines with subtle crease lines along the doors. Small carbon-fiber rear diffuser. Front grille has honeycomb mesh pattern.',
+   neg:'sedan, SUV, truck, cartoon, damaged, dirty, mismatched wheels'},
   {m:/robot/i, name:'Robot',
-   char:'A humanoid robot with polished gunmetal-grey titanium body panels. Glowing soft-blue LED strips at joints and chest core. Smooth oval head with two circular optical sensors emitting gentle cyan light. Articulated fingers with 3 joints each. Chest panel with circular power core pulsing blue-white. Sleek minimalist design with clean geometric lines.',
-   neg:'rusty, damaged, organic, human face, cartoon'},
+   char:'A humanoid robot with polished gunmetal-grey titanium body panels showing subtle machining marks. Glowing soft-blue LED strips at every joint (shoulders, elbows, wrists, hips, knees, ankles) and a circular power core in the chest pulsing blue-white. Smooth oval head with two circular optical sensors emitting gentle cyan light, each with a visible lens element. Articulated fingers with 3 joints each, silver-chrome finish. Body panels have precise seam lines where they meet. Approximately 180cm tall with perfect symmetrical proportions.',
+   neg:'rusty, damaged, organic, human face, cartoon, asymmetric, missing parts'},
   {m:/ikan|fish/i, name:'Fish',
-   char:'A tropical clownfish with vibrant orange body marked by three distinct white vertical bands bordered by thin black lines. Orange fins with translucent edges. Small rounded black eyes. Approximately 8cm in length. Smooth scales catching light with iridescent shimmer. Delicate translucent tail fin.',
-   neg:'shark, whale, cartoon, unrealistic colors'},
+   char:'A tropical clownfish with vibrant orange body marked by three distinct white vertical bands bordered by thin black lines, each band approximately 8mm wide. Orange fins with translucent edges showing ray structure. Small rounded black eyes with visible iris. Approximately 8cm in length with laterally compressed body. Smooth scales catching light with iridescent shimmer showing subtle blue-green highlights. Delicate translucent forked tail fin with orange base.',
+   neg:'shark, whale, cartoon, unrealistic colors, wrong species'},
   {m:/kupu|butterfly/i, name:'Butterfly',
-   char:'A morpho butterfly with iridescent electric-blue wings that shift to deep violet at angles. Wing edges bordered with thin black line. Underwings showing mottled brown-grey camouflage pattern. Delicate black antennae with small club tips. Thin dark body with fine hair-like legs. Wingspan approximately 12cm.',
-   neg:'moth, dragonfly, cartoon, unrealistic wing pattern'},
-  {m:/awan|cloud/i, name:'Cloud',
-   char:'A towering cumulus cloud with billowing cotton-white top catching bright sunlight, transitioning to soft grey at the flat base. Textured cauliflower-like surface with deep shadows in recesses. Approximately 2km wide. Wispy tendrils at edges where moisture dissipates.',
-   neg:'storm, tornado, cartoon, flat, unrealistic'},
-  {m:/bunga|flower/i, name:'Flower',
-   char:'A single red rose in full bloom with velvety deep-crimson petals curling outward in concentric layers. Tiny dewdrops on petal edges catching light. Dark green glossy stem with small thorns. Three compound leaves with serrated edges. Center shows tightly wound inner petals in darker burgundy.',
-   neg:'wilted, dead, cartoon, plastic, artificial'},
-  {m:/gunung|mountain/i, name:'Mountain',
-   char:'A majestic snow-capped volcanic mountain with conical symmetrical peak. White snow covering the upper third, transitioning to dark volcanic grey-brown rock. Deep crevasses on snow surface. Lower slopes covered in dense tropical green vegetation. Wispy lenticular cloud hovering near summit.',
-   neg:'flat hill, cartoon, desert, barren'},
-  {m:/kopi|coffee/i, name:'Coffee',
-   char:'A ceramic matte-white cup (180ml) filled with dark espresso topped with thin layer of golden-brown crema. Subtle steam wisps rising from surface. Cup sitting on matching white saucer. Dark liquid showing slight reflection of overhead light.',
-   neg:'paper cup, plastic, cartoon, cold, no steam'},
-  {m:/pantai|beach/i, name:'Beach',
-   char:'A pristine tropical beach with fine white sand showing subtle golden undertones. Crystal-clear turquoise water with gentle waves breaking in white foam. Dark volcanic rocks on far right edge. Green palm trees with curved trunks leaning over sand. Blue sky with scattered white cirrus clouds.',
-   neg:'crowded, dirty, rocky, cold, grey sky'},
+   char:'A morpho butterfly with iridescent electric-blue wings that shift to deep violet-purple at viewing angles due to microscopic scale structure. Wing edges bordered with thin black line approximately 1mm. Underwings (visible when landing) showing mottled brown-grey camouflage pattern with small eye-spots. Delicate black antennae with small club tips. Thin dark furry body approximately 3cm long with fine hair-like legs tucked underneath. Wingspan approximately 12cm when fully open.',
+   neg:'moth, dragonfly, cartoon, unrealistic wing pattern, wrong size'},
+  {m:/bunga|flower|rose/i, name:'Flower',
+   char:'A single red rose in full bloom with velvety deep-crimson petals curling outward in 4 concentric layers, each petal showing subtle darker veining. Tiny crystal dewdrops on petal edges catching light with visible refraction. Dark green glossy stem approximately 30cm with small sharp thorns in alternating pattern. Three compound leaves with serrated edges and visible leaf veins. Center shows tightly wound inner petals in darker burgundy. Petals have a soft matte texture with slight translucency at thin edges.',
+   neg:'wilted, dead, cartoon, plastic, artificial, wrong color'},
 ];
 
-// Layer 2: Environment Lock
 const ENVIRONMENTS = [
-  {m:/air|water|laut|ocean/i, env:'Vast body of crystal-clear water with gentle rhythmic ripples. Surface acts as partial mirror reflecting the sky above. Subtle caustic light patterns dancing on the shallow bottom. Water color shifts from deep sapphire-blue (depth) to turquoise (shallow). Soft mist hovering just above the surface at horizon.', lt:'Natural golden-hour sunlight reflecting off water surface, creating warm highlight streaks. Subtle rim light on subject from behind.'},
-  {m:/hutan|forest/i, env:'Ancient tropical rainforest with towering hardwood trees reaching 30-40m. Dense canopy filtering sunlight into distinct god-rays. Moss-covered trunks and fallen logs. Ferns and tropical plants at ground level. Thin mist layers at different heights. Rich earthy brown forest floor with scattered fallen leaves.', lt:'Dappled sunlight through canopy creating pools of warm light. Cool blue-green ambient fill from foliage. Volumetric fog catching light beams.'},
-  {m:/kota|city|cyberpunk|futuristik|neon/i, env:'Futuristic cyberpunk city at street level. Towering skyscrapers with glass facades reflecting neon signs. Wet asphalt streets reflecting pink, blue, and orange neon. Holographic advertisements floating between buildings. Light rain falling through artificial light. Steam rising from sidewalk grates.', lt:'Neon ambient glow in pink and cyan reflecting off wet surfaces. Sodium-vapor streetlights creating warm pools. Car headlights leaving light trails.'},
-  {m:/angkasa|space/i, env:'Deep space panorama with thousands of visible stars at various brightness levels. Distant nebula in purple and teal colors. The Milky Way band stretching across the view. Complete silence and emptiness. No atmospheric haze, infinite depth. Subtle lens flare from nearest bright star.', lt:'Starlight providing soft omnidirectional illumination. No shadows except on the subject itself. Nebula casting subtle purple ambient glow.'},
-  {m:/gunung/i, env:'High-altitude mountain landscape with snow-capped peaks in background. Rocky terrain with scattered alpine shrubs. Thin clear air with extreme visibility. Mountain stream flowing over smooth grey rocks in foreground. Patches of snow in shadowed areas. Distant mountain ridges fading into atmospheric haze.', lt:'High-altitude intense sunlight with strong blue sky. Harsh shadows at altitude. Warm golden light on sun-facing slopes, cool blue shadows on opposite side.'},
-  {m:/sakura|cherry/i, env:'Traditional Japanese garden in spring. Cherry blossom trees in full pink bloom lining a stone path. Pink petals drifting slowly in gentle breeze, carpeting the ground. A small stone lantern partially covered by moss. Still pond reflecting the blossoms above. Distant pagoda silhouette through the trees.', lt:'Soft diffused spring daylight filtering through pink blossoms. Warm pink ambient light bounced from petals. Gentle shadows on stone path.'},
-  {m:/ajaib|magical|fantasy/i, env:'Ethereal fantasy realm with floating islands of moss-covered rock suspended in air. Bioluminescent plants emitting soft teal and purple glow. Firefly-like particles drifting slowly upward. Ancient stone ruins overgrown with luminous vines. Distant waterfalls pouring into misty void below.', lt:'Bioluminescent glow providing ambient teal-purple fill. Soft magical light particles. No harsh shadows, everything gently illuminated from multiple sources.'},
-  {m:/pantai|beach/i, env:'Tropical beach at golden hour. White sand beach stretching to distant headland. Gentle turquoise waves with white foam edges. Wet sand near water reflecting the sky. Coconut palms bending slightly in warm breeze. Tide pools visible between rocks. Distant sailboat on horizon.', lt:'Golden-hour sunlight at low angle, casting long warm shadows. Orange-gold light reflecting off calm water. Soft pink-purple sky gradient above.'},
-  {m:/cafe|kopi|coffee/i, env:'Cozy modern cafe interior with warm industrial design. Exposed brick wall on one side. Dark wood tables and black metal chairs. Hanging Edison bulbs with warm filament glow. Large window with soft daylight streaming in. Menu chalkboard on wall. Potted plants on shelves.', lt:'Warm Edison-bulb ambient light mixed with cool window daylight. Coffee-colored warm tones throughout. Soft shadows under tables.'},
-  {m:/salju|snow|winter/i, env:'Winter wonderland with heavy fresh snow covering everything. Trees with snow-laden branches bending under weight. Frozen creek with ice visible through thin snow cover. Snowflakes still gently falling. Footprints in snow leading away. Grey-white overcast sky with no visible sun.', lt:'Cool blue-white ambient light from overcast sky. Soft diffused shadows. Snow reflecting light upward creating fill from below.'},
+  {m:/air|water|laut|ocean/i, env:'A vast body of crystal-clear water extending to the horizon, with gentle rhythmic ripples creating a mesmerizing pattern across the surface. The water acts as a partial mirror reflecting the sky above with distorted, painterly accuracy. Subtle caustic light patterns dance on the shallow sandy bottom visible through the transparent water. Water color transitions from deep sapphire-blue in the distance to turquoise-green in the shallows. Soft mist hovers just above the surface at the horizon line, creating a dreamlike boundary between water and sky. Gentle lapping waves create white foam edges along an invisible shore.', lt:'Natural golden-hour sunlight reflecting off the water surface, creating warm highlight streaks that dance with the ripples. Subtle rim light on the subject from behind, creating a glowing edge silhouette. Cool blue fill light from the water surface bouncing upward. Light temperature approximately 4500K warm-cool balance.'},
+  {m:/hutan|forest/i, env:'An ancient tropical rainforest with towering hardwood trees reaching 30-40 meters, their massive trunks covered in thick moss and climbing vines. Dense multi-layered canopy filtering sunlight into distinct, visible god-rays piercing through gaps. Lush ferns, tropical plants, and mushrooms covering the forest floor. Thin layers of mist at three different heights creating depth layers. Rich earthy brown forest floor with scattered fallen leaves, twigs, and decomposing organic matter. Distant bird calls and insect hum implied by the dense, living atmosphere. Tree roots snake across the ground in complex networks.', lt:'Dappled sunlight breaking through canopy creating pools of warm golden light on the forest floor. Cool blue-green ambient fill from surrounding foliage. Volumetric fog and mist catching light beams, making them visible. Light temperature approximately 5500K daylight with warm highlights and cool shadows.'},
+  {m:/kota|city|cyberpunk|futuristik|neon/i, env:'A futuristic cyberpunk megacity at street level during a light rain. Towering glass-and-steel skyscrapers rise 200+ meters, their facades reflecting cascading neon signs in pink, cyan, and orange. Wet asphalt streets act as mirrors reflecting all light sources with perfect clarity. Holographic advertisements float between buildings showing animated product displays. Light rain falling through artificial light, each droplet catching neon colors. Steam rises from sidewalk grates and ventilation shafts. Pedestrians with umbrellas visible as silhouettes in the distance. Street-level shops with glowing kanji/neon signage.', lt:'Neon ambient glow in magenta-pink and electric-cyan reflecting off every wet surface. Sodium-vapor streetlights creating warm orange pools at intersections. Car headlights leaving light trails on wet roads. Light temperature approximately 3200K warm neon with 6500K cool neon contrast.'},
+  {m:/angkasa|space/i, env:'Deep space panorama with thousands of visible stars at various brightness levels, from pinpoint specs to brighter magnitude-1 stars. A distant nebula in purple and teal colors stretches across 30 degrees of view, its gas clouds showing subtle internal structure. The Milky Way galaxy band stretches diagonally across the view, dense with countless faint stars. Complete visual silence and emptiness between celestial objects. No atmospheric haze, infinite depth perception. Subtle lens flare from the nearest bright star. A small asteroid or two visible in the far distance, tumbling slowly.', lt:'Starlight providing soft omnidirectional illumination with no single dominant source. Minimal shadows except directly on the subject. Distant nebula casting subtle purple-teal ambient glow. Light temperature approximately 6500K cool starlight with nebula color accents.'},
+  {m:/sakura|cherry/i, env:'A traditional Japanese garden in full spring bloom. Cherry blossom trees (someiro yoshino variety) line a winding stone path, their branches heavy with clusters of pale-pink flowers. Individual petals drift slowly downward in a gentle breeze, carpeting the ground in a pink-petal layer. A weathered stone lantern (tōrō) sits partially covered by moss beside the path. A still, mirror-like pond reflects the blossoms above with perfect clarity. Distant traditional pagoda silhouette visible through the tree trunks. Bamboo fence sections create natural boundaries. The air itself seems tinted pink by the sheer volume of blossoms.', lt:'Soft diffused spring daylight filtering through pink cherry blossoms, creating a warm pink-tinted ambient glow. Gentle shadows on the stone path from overhead branches. Light bounces off pink petals creating soft fill light from all directions. Light temperature approximately 5000K with strong pink color cast from blossoms.'},
+  {m:/ajaib|magical|fantasy/i, env:'An ethereal fantasy realm with floating islands of moss-covered rock suspended in mid-air at various heights, some with waterfalls pouring from their edges into the misty void below. Bioluminescent plants in teal, purple, and soft green emit their own light, pulsing gently. Tiny firefly-like luminescent particles drift slowly upward from the vegetation. Ancient stone ruins with carved runes are partially overgrown with luminous vines. A massive tree with glowing blue leaves grows from the largest floating island. The sky shows two moons at different phases. Distant floating islands fade into atmospheric haze.', lt:'Bioluminescent glow providing ambient teal-purple fill from vegetation. Floating light particles creating additional soft point sources. Magical energy implied by subtle aurora-like shimmer in the air. No harsh shadows, everything gently illuminated from multiple soft sources. Light temperature varies between 4000K warm and 8000K cool bioluminescent.'},
+  {m:/pantai|beach/i, env:'A pristine tropical beach at golden hour with fine white sand showing subtle golden undertones from the low sun angle. Crystal-clear turquoise water with gentle waves breaking in white foam lines, three visible wave sets at different distances. Wet sand near the water edge reflecting the warm sky. Coconut palm trees with naturally curved trunks lean over the sand, their fronds swaying in the warm breeze. Rocky volcanic outcrops frame the right side with tide pools visible between them. A distant sailboat sits on the horizon. Footprints in the sand lead toward the water.', lt:'Golden-hour sunlight at 10-degree elevation casting long warm shadows across the sand. Orange-gold light reflecting off calm water surfaces. Warm pink-purple sky gradient above transitioning from golden horizon to deep blue zenith. Light temperature approximately 3500K warm golden with cool sky fill.'},
+  {m:/cafe|kopi|coffee|kedai/i, env:'A cozy modern cafe interior with warm industrial-Scandinavian design. Exposed red-brick wall on the left side with mounted pendant lights. Dark walnut wood tables and matte-black metal chairs with leather seats. Hanging Edison bulbs with warm amber filament glow at varying heights. Large floor-to-ceiling windows with black steel frames letting in soft natural daylight. A chalkboard menu with handwritten specials on the back wall. Potted monstera and fiddle-leaf fig plants on wooden shelves. Coffee grinder and espresso machine visible on the counter. The floor is polished concrete with a warm grey tone.', lt:'Warm Edison-bulb ambient light mixing with cool window daylight from the right side. Coffee-brown warm tones throughout the space. Soft shadows under tables and chairs. Window light creating gentle directional illumination. Light temperature approximately 3000K warm interior with 5500K window daylight mix.'},
 ];
 
-// Layer 3: Camera Language
-const CAMERAS = [
-  {name:'Establishing Wide', desc:'static wide shot, camera at subject eye-level, 24mm lens, f/4, slight low angle to convey scale', shot:'wide'},
-  {name:'Approach', desc:'slow dolly forward toward subject, eye-level, 35mm lens, f/2.8, smooth continuous movement at 0.5m/s', shot:'medium-wide'},
-  {name:'Character Detail', desc:'medium close-up, 85mm portrait lens, f/2.0, shallow depth of field isolating subject, slight camera tilt', shot:'medium-close'},
-  {name:'Action Peak', desc:'tracking shot following subject movement, 50mm lens, f/2.8, camera panning smoothly left-to-right at subject speed', shot:'medium'},
-  {name:'Intimate', desc:'close-up on subject face/detail, 100mm macro lens, f/1.8, extremely shallow DOF, handheld with subtle organic movement', shot:'close-up'},
-  {name:'Dynamic', desc:'orbiting shot 120 degrees around subject, 35mm lens, f/2.8, camera at subject level, smooth arc movement', shot:'medium'},
-  {name:'Environmental', desc:'high-angle crane shot descending from 45 degrees to eye-level, 28mm lens, f/5.6, showing subject in full environment context', shot:'wide'},
-  {name:'Closing', desc:'slow zoom out from close-up to wide, 50mm to 24mm, f/4, revealing full scene context, 3-second duration', shot:'wide'},
-];
-
-// Layer 4: Style Lock
 const STYLES = {
-  cinematic: {kw:'cinematic film look, 4K resolution, shallow depth of field, subtle film grain, anamorphic lens flare, warm color grading with teal shadows and orange highlights, 24fps motion blur', lt:'three-point cinematic lighting, key light at 45 degrees, soft fill, hair light separation'},
-  anime: {kw:'anime art style, clean cel-shading with precise outlines, vibrant saturated colors, detailed background painting, Studio Ghibli quality, hand-drawn feel, anime proportions', lt:'anime-style ambient light with visible light rays, soft bloom effect on bright areas'},
-  realistic: {kw:'photorealistic, ultra-high detail, 8K resolution, RAW photo quality, natural skin texture, real-world material properties, shot on ARRI Alexa, Zeiss Master Prime lens', lt:'natural ambient lighting with accurate shadows, soft bounced light, true-to-life color reproduction'},
-  '3d': {kw:'high-quality 3D render, Pixar/Disney quality, subsurface scattering on organic materials, ambient occlusion, soft ray-traced shadows, physically-based rendering, global illumination', lt:'studio HDRI three-point lighting, soft key from upper-left, rim light from behind'},
-  watercolor: {kw:'traditional watercolor painting style, soft wet-on-wet edges, visible paper texture grain, pigment bleeding at color boundaries, limited palette with harmonious tones, artistic brush strokes visible', lt:'soft diffused watercolor wash lighting, no harsh shadows, translucent color layers'},
-  noir: {kw:'film noir style, high-contrast black and white, deep shadows, dramatic chiaroscuro, venetian-blind light patterns, 1940s aesthetic, silver gelatin print quality, grain texture', lt:'single hard light source from side creating dramatic shadows, deep blacks, blown-out highlights'},
-  dreamy: {kw:'dreamy ethereal style, soft focus with selective sharpness, pastel color palette, light bloom on highlights, floating particles, soft vignette, romantic atmosphere, 85mm f/1.2 bokeh', lt:'golden-hour backlight with heavy lens flare, soft diffused fill, warm glow throughout'},
+  cinematic:{kw:'cinematic film look, shot on ARRI Alexa 65 with Cooke Anamorphic/i lenses, 4.6K resolution open-gate, shallow depth of field with beautiful oval bokeh, subtle organic film grain at ISO 800, anamorphic horizontal lens flare in warm amber, color grading with teal-blue shadows and warm orange-gold highlights, 24fps with natural 180-degree shutter motion blur, 2.39:1 letterboxed composition with precise rule-of-thirds framing',lt:'Three-point cinematic lighting setup: key light at 45-degree camera-left elevated position (Aputure 600d at 5600K through 4x4 silk diffusion), soft fill light at 30-degree camera-right (negative fill with black flag on opposite side), hair/rim light from behind at 135 degrees creating subject separation edge. Light ratio approximately 3:1 key-to-fill.'},
+  anime:{kw:'high-quality anime art style inspired by Makoto Shinkai and Studio Ghibli, clean precise cel-shading with visible hand-drawn outlines, vibrant saturated color palette with careful hue harmony, meticulously detailed background painting with multiple parallax depth layers, realistic proportions within anime aesthetic, subtle chromatic aberration at edges, 24fps animation with detailed in-between frames, soft bloom effect on light sources, beautiful sky rendering with volumetric clouds',lt:'anime-style ambient lighting with visible dramatic light rays piercing through atmosphere, soft bloom glow on all bright surfaces, warm golden-hour palette with strong rim lighting on characters, no harsh realistic shadows - instead use anime-style soft shadow shapes with slight color tinting'},
+  realistic:{kw:'photorealistic, ultra-high detail, 8K resolution equivalent, RAW photograph quality with natural sensor characteristics, real-world accurate material properties and surface textures, shot on Phase One IQ4 150MP with Schneider Kreuznach 80mm LS f/2.8 lens, natural skin micro-detail with visible pores, accurate subsurface scattering on organic materials, real atmospheric perspective, no artistic stylization - pure photographic realism',lt:'Natural ambient lighting with physically-accurate shadow casting, soft bounced fill light from environment, true-to-life color temperature and white balance, natural vignetting from lens optics, accurate light falloff following inverse-square law'},
+  '3d':{kw:'high-quality 3D render in Pixar/Disney feature-film style, subsurface scattering on all organic materials (skin, leaves, wax), ray-traced ambient occlusion with soft contact shadows, global illumination with color bleeding between surfaces, physically-based rendering (PBR) materials with accurate roughness and metallic values, caustic light patterns through transparent materials, volumetric atmospheric scattering, render resolution 4K with 128 samples anti-aliasing',lt:'Studio HDRI-based three-point lighting: soft key light from upper-left with area light source visible in reflections, rim light from behind at 135 degrees for edge separation, fill light from right at lower intensity. Environment HDRI providing subtle background reflection and ambient light contribution.'},
+  watercolor:{kw:'traditional watercolor painting style on cold-pressed 300gsm cotton paper, soft wet-on-wet edges where colors bleed naturally into each other, visible paper texture grain showing through paint layers, limited harmonious palette with 6-8 colors maximum, visible brush strokes with natural bristle marks, paint pooling at edges of wet areas, slight color variation within single wash areas, white paper left unpainted for highlights, granulation visible in pigment settling',lt:'soft diffused watercolor wash lighting with no harsh shadows, light seems to come from the paper itself, translucent overlapping color layers creating depth, warm paper tone visible through all paint layers'},
+  noir:{kw:'classic film noir style, high-contrast black and white photography, deep rich blacks with preserved shadow detail, dramatic chiaroscuro lighting with single hard source, venetian-blind light pattern casting striped shadows, 1940s Hollywood aesthetic, silver gelatin print quality with visible grain structure, deep depth of field keeping everything sharp, dramatic low-angle and high-angle compositions, cigarette smoke wisps visible in light beams',lt:'single hard light source from upper-left creating dramatic directional shadows with 8:1 lighting ratio, deep blacks with no fill light on shadow side, strong rim light creating bright edge highlights, visible light beams through smoke or dust particles'},
+  dreamy:{kw:'dreamy ethereal style with soft selective focus, pastel color palette shifted toward warm pinks and cool lavenders, heavy light bloom on all highlights, floating dust particles and light motes visible in atmosphere, soft circular bokeh from fast lens, romantic painterly quality, gentle vignette darkening at edges, slightly overexposed highlights for airy feel, 85mm f/1.2 rendering with extremely shallow DOF',lt:'strong golden-hour backlight creating heavy lens flare and light bloom, soft diffused fill light from front at low intensity, warm amber glow throughout the entire frame, no harsh shadows anywhere - everything wrapped in soft light'},
 };
 
-// Layer 5: Temporal Lock (time consistency)
-const TIMES = [
-  {m:/pagi|morning/i, t:'early morning, 7:00 AM, golden light from east at 15 degrees altitude'},
-  {m:/siang|noon|midday/i, t:'midday, 12:00 PM, sun directly overhead, minimal shadows'},
-  {m:/sore|afternoon|golden/i, t:'late afternoon golden hour, 5:30 PM, warm orange light from west at 10 degrees altitude'},
-  {m:/malam|night/i, t:'nighttime, 10:00 PM, moonlight and artificial lights, deep blue sky'},
-  {m:/senja|sunset|dusk/i, t:'sunset, 6:15 PM, sun at horizon, sky gradient from orange to purple to deep blue'},
-  {m:/fajar|dawn/i, t:'pre-dawn, 5:45 AM, soft blue light, first warm glow on eastern horizon'},
+const CAMERAS = [
+  {name:'Establishing Wide',desc:'static wide shot with camera locked on tripod at subject eye-level, 24mm wide-angle lens at f/5.6 for deep depth of field showing full environment, slight 5-degree low-angle tilt to convey scale and grandeur, no camera movement - completely stable',shot:'wide'},
+  {name:'Slow Approach',desc:'smooth dolly forward toward subject at constant 0.5 meters/second speed, 35mm lens at f/2.8 for moderate background separation, camera at subject eye-level, Steadicam-stabilized with zero vibration, focus pull from environment to subject during approach',shot:'medium-wide'},
+  {name:'Character Portrait',desc:'medium close-up framing from chest up, 85mm portrait lens at f/1.8 for beautiful shallow depth of field isolating subject from background with creamy bokeh, camera at subject eye-level with very slight 2-degree downward tilt, subtle handheld organic micro-movement for natural feel',shot:'medium-close'},
+  {name:'Action Tracking',desc:'smooth tracking shot following subject movement from left to right at matching speed, 50mm lens at f/2.8, camera maintaining consistent distance from subject, Steadicam-stabilized on operator moving parallel to subject path, focus continuously adjusted to keep subject sharp',shot:'medium'},
+  {name:'Intimate Close-Up',desc:'tight close-up on subject face or key detail, 100mm macro lens at f/1.4 for extremely shallow depth of field with only eyes in focus, camera handheld with subtle organic breathing movement, slight rack focus between subject details, shooting at subject eye-level for emotional connection',shot:'close-up'},
+  {name:'Dynamic Orbit',desc:'smooth orbiting shot rotating 120 degrees around subject from left-front to right-front, 35mm lens at f/2.8, camera maintaining constant distance and height at subject eye-level, motorized turntable or Steadicam operator walking arc path, subject remains center-frame throughout rotation',shot:'medium'},
+  {name:'Crane Descent',desc:'smooth crane shot starting from 45-degree high angle looking down, descending continuously to eye-level over 8 seconds, 28mm lens at f/5.6 for deep focus throughout the movement, revealing subject in full environment context as camera drops, jib arm or drone for smooth vertical movement',shot:'wide'},
+  {name:'Zoom Reveal',desc:'slow optical zoom out from 85mm close-up to 24mm wide shot over 5 seconds, f/4 maintaining moderate depth of field throughout, revealing full scene context as framing widens, camera locked on tripod with zero movement except zoom, parallax compression changing as focal length shifts',shot:'wide'},
 ];
 
-// Layer 6: Negative Prompt System
-const GLOBAL_NEG = 'watermark, text overlay, logo, signature, border, frame, low quality, blurry, pixelated, distorted, deformed, disfigured, bad anatomy, wrong proportions, extra limbs, missing limbs, floating limbs, mutated, ugly, duplicate, morbid, out of frame';
+const ACTION_ARC = [
+  {action:'standing completely still in a natural poised stance, weight shifted slightly to one leg, surveying the environment with calm awareness, chest rising and falling with visible subtle breathing motion, head turning slowly left to right scanning the scene, all details of subject clearly visible in this moment of stillness',mood:'quiet anticipation, serene stillness, peaceful observation',name:'Establishing'},
+  {action:'beginning to move slowly with the first deliberate step, body transitioning from complete rest to gentle motion, muscles engaging visibly, one foot lifting 10cm off the ground mid-stride, arms beginning their natural swing, head oriented in the direction of movement with focused intent',mood:'growing momentum, gentle awakening, first spark of purpose',name:'Awakening'},
+  {action:'moving with increasing confidence and fluid rhythm, mid-stride with dynamic body language showing full engagement with the environment, hair and clothing reacting to movement with natural physics, feet creating subtle interaction with the ground surface, the environment itself seeming to respond to the subjects presence',mood:'building energy, flowing movement, growing confidence',name:'Traversal'},
+  {action:'performing the peak action described in the original concept with full intensity and complete commitment, every detail of the subject in dynamic motion, the environment reacting and interacting with the action, this is the climactic moment of maximum visual impact and energy',mood:'climactic intensity, powerful presence, maximum energy',name:'Climax'},
+  {action:'engaging in close intimate interaction with a specific detail of the environment, showing the tactile quality and material properties of both subject and surroundings, hands or body touching, feeling, or responding to the environment, textures becoming hyper-visible in this moment of connection',mood:'intimate connection, tactile discovery, sensory detail',name:'Interaction'},
+  {action:'continuing the core action from a completely new camera angle revealing previously hidden details and textures of both subject and environment, showing aspects invisible from the original perspective, new spatial relationships becoming apparent, the subjects back or profile now visible',mood:'revelation, new perspective, hidden beauty exposed',name:'Revelation'},
+  {action:'a momentary pause within the action, capturing a frozen instant where all motion is suspended for a heartbeat, the subject caught in a natural mid-motion pose that tells the whole story, environmental details sharp and clear in this still moment',mood:'contemplative pause, fleeting beauty, captured breath',name:'Stillness'},
+  {action:'concluding the sequence with the subject transitioning to rest or moving into the distance, energy gradually dissipating, the environment returning to its natural calm state, a sense of completion and closure as the story of this moment resolves peacefully',mood:'resolution, peaceful completion, gentle closure',name:'Resolution'},
+];
 
-// ===== CORE ENGINE =====
-
-function detect(idea) {
-  const l = idea.toLowerCase();
-  const sub = SUBJECTS.find(s=>s.m.test(l)) || {name:'Subject',char:'The main subject with distinctive features, clear form, detailed texture, and consistent visual identity throughout all scenes.',neg:'inconsistent appearance, deformed, bad anatomy'};
-  const env = ENVIRONMENTS.find(e=>e.m.test(l)) || {env:'A beautifully composed environment with complementary lighting, atmospheric depth, and consistent world-building throughout.',lt:'Natural ambient lighting with soft shadows and consistent color temperature.'};
-  const time = TIMES.find(t=>t.m.test(l)) || {t:'golden hour, warm directional light from the west at 15 degrees altitude'};
-  return {sub, env, time};
+function detect(idea){
+  const l=idea.toLowerCase();
+  const sub=SUBJECTS.find(s=>s.m.test(l))||{name:'Subject',char:'The main subject with distinctive features, clear form, detailed texture, consistent visual identity, and specific material properties visible in every frame.',neg:'inconsistent appearance, deformed, bad anatomy, wrong proportions'};
+  const env=ENVIRONMENTS.find(e=>e.m.test(l))||{env:'A beautifully composed environment with complementary lighting, atmospheric depth, consistent world-building, and detailed background elements throughout.',lt:'Natural ambient lighting with soft consistent shadows and stable color temperature throughout all scenes.'};
+  const time=({m:/pagi|morning/i,t:'early morning, approximately 7:00 AM, sun at 15 degrees eastern altitude'},{m:/siang|noon/i,t:'midday, approximately 12:00 PM, sun nearly overhead'},{m:/sore|afternoon|golden/i,t:'late afternoon golden hour, approximately 5:30 PM, warm orange sun at 10 degrees western altitude'},{m:/malam|night/i,t:'nighttime, approximately 10:00 PM, moonlight and artificial sources'},{m:/senja|sunset/i,t:'sunset, approximately 6:15 PM, sun at horizon level'},{m:/fajar|dawn/i,t:'pre-dawn, approximately 5:45 AM, soft blue light'}).t||'golden hour, warm directional light from the west at approximately 15 degrees altitude, casting long shadows';
+  return{sub,env,time};
 }
 
-function genPrompt(st, char, env, cam, time, ratio, action, mood) {
-  return `${st.kw}, ${cam.desc}. ${char} ${action}. ${env}. Time: ${time}. ${st.lt}. ${env.lt}. ${mood}. Aspect ratio ${ratio}.`;
+function genPrompt(st,char,env,lt,cam,time,ratio,action,mood,sceneName){
+  return `${st.kw}.
+
+SUBJECT: ${char}
+
+ACTION: ${action}.
+
+ENVIRONMENT: ${env}
+
+CAMERA: ${cam.desc}.
+
+LIGHTING: ${lt} ${st.lt}.
+
+TIME: ${time}.
+
+MOOD: ${mood}.
+
+COMPOSITION: Frame the subject using the rule of thirds with the primary point of interest at the upper-right third intersection. Aspect ratio ${ratio}. Maintain visual consistency with all previous scenes through identical character design, color palette, lighting direction, and environmental details.`;
 }
 
-function localGen(idea, stylePref, count, ratio) {
-  const {sub, env, time} = detect(idea);
-  const sk = stylePref === 'auto' ? 'cinematic' : stylePref;
-  const st = STYLES[sk] || STYLES.cinematic;
-
-  // Layer 7: Action sequence with narrative arc
-  const actionArc = [
-    {action:'standing still in a poised stance, surveying the environment with calm awareness, subtle breathing motion', mood:'quiet anticipation, serene stillness', name:'Establishing'},
-    {action:'beginning to move slowly, first step with deliberate purpose, body transitioning from rest to motion', mood:'growing momentum, gentle determination', name:'Awakening'},
-    {action:'moving with increasing confidence and fluidity, mid-stride with dynamic body language, environment reacting to presence', mood:'building energy, flowing movement', name:'Traversal'},
-    {action:'performing the peak action described in the original concept with full intensity and commitment, all details in motion', mood:'climactic intensity, powerful presence', name:'Climax'},
-    {action:'engaging with a specific detail of the environment, close interaction showing texture and material qualities', mood:'intimate connection, tactile detail', name:'Interaction'},
-    {action:'continuing the core action from a new angle, showing previously hidden details and textures of subject and environment', mood:'revelation, new perspective', name:'Revelation'},
-    {action:'momentary pause within the action, capturing a still moment with all motion suspended, subject shown in profile', mood:'contemplative pause, fleeting beauty', name:'Stillness'},
-    {action:'concluding the sequence, moving into the distance or transitioning to rest, environment returning to calm', mood:'resolution, peaceful completion', name:'Resolution'},
-  ];
-
-  const scenes = [];
-  for (let i = 0; i < count; i++) {
-    const arc = actionArc[i % actionArc.length];
-    const cam = CAMERAS[i % CAMERAS.length];
-    const prompt = genPrompt(st, sub.char, env.env, cam, time, ratio, arc.action, arc.mood);
-    const neg = `${sub.neg}, ${GLOBAL_NEG}`;
-    scenes.push({id:i+1, name:arc.name, prompt, neg, shotType:cam.shot});
+function localGen(idea,stylePref,count,ratio){
+  const{sub,env,time}=detect(idea);
+  const sk=stylePref==='auto'?'cinematic':stylePref;
+  const st=STYLES[sk]||STYLES.cinematic;
+  const scenes=[];
+  for(let i=0;i<count;i++){
+    const arc=ACTION_ARC[i%ACTION_ARC.length];
+    const cam=CAMERAS[i%CAMERAS.length];
+    const prompt=genPrompt(st,sub.char,env.env,env.lt,cam,time,ratio,arc.action,arc.mood,arc.name);
+    const neg=`${sub.neg}, watermark, text overlay, logo, signature, border, frame, low quality, blurry, pixelated, distorted, deformed, disfigured, bad anatomy, wrong proportions, extra limbs, missing limbs, floating limbs, mutated, ugly, duplicate, morbid, out of frame, inconsistent lighting, wrong time of day, changing character design`;
+    scenes.push({id:i+1,name:arc.name,prompt,neg,shotType:cam.shot});
   }
-
-  return {
-    title: idea.charAt(0).toUpperCase()+idea.slice(1),
-    character: sub.char,
-    style: st.kw,
-    environment: env.env,
-    lighting: env.lt,
-    timeOfDay: time.t,
-    negative: `${sub.neg}, ${GLOBAL_NEG}`,
-    scenes
-  };
+  return{title:idea.charAt(0).toUpperCase()+idea.slice(1),character:sub.char,style:st.kw,environment:env.env,lighting:env.lt,timeOfDay:time,negative:scenes[0].neg,scenes};
 }
 
-// ===== RENDER =====
-async function run() {
-  const idea = inp.value.trim();
-  if (!idea) {inp.focus(); return;}
-  const style=$('sStyle').value, count=parseInt($('sCount').value), ratio=$('sRatio').value;
-  sendBtn.disabled=true;
-  sendBtn.innerHTML='<div class="loading-dots"><span></span><span></span><span></span></div>';
-  out.innerHTML='';
-  $('chips').style.display='none';
+async function run(){
+  const idea=inp.value.trim();
+  if(!idea){inp.focus();return}
+  const style=$('sStyle').value,count=parseInt($('sCount').value),ratio=$('sRatio').value;
+  sendBtn.disabled=true;sendBtn.innerHTML='<div class="loading-dots"><span></span><span></span><span></span></div>';out.innerHTML='';$('chips').style.display='none';
   await new Promise(r=>setTimeout(r,500));
-  const data = localGen(idea, style, count, ratio);
-  render(data, ratio);
-  sendBtn.disabled=false;
-  sendBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+  const data=localGen(idea,style,count,ratio);
+  render(data,ratio);
+  sendBtn.disabled=false;sendBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
 }
 
-function render(d, ratio) {
-  let h = `<div class="output"><div class="out-header">
-    <div class="out-title"><div class="live"></div>${esc(d.title)}</div>
-    <div class="out-actions">
-      <button class="out-btn" onclick="copyAll()">Copy All</button>
-      <button class="out-btn" onclick="dlJSON()">Export JSON</button>
-    </div>
-  </div>
-  <div class="meta-row">
-    <div class="meta-pill"><span class="label">Ratio</span><span class="val">${ratio}</span></div>
-    <div class="meta-pill"><span class="label">Scenes</span><span class="val">${d.scenes.length}</span></div>
-    <div class="meta-pill"><span class="label">Time</span><span class="val">${esc(d.timeOfDay.substring(0,30))}...</span></div>
-  </div>
-  <div class="consist-panel" onclick="this.classList.toggle('open')">
-    <div class="consist-head"><span>10-Layer Consistency Lock</span><span class="arrow">▼</span></div>
-    <div class="consist-body">
-      <div class="lock-row"><span class="lock-icon">●</span><span class="lock-label">Character</span><span class="lock-val">${esc(d.character.substring(0,120))}...</span></div>
-      <div class="lock-row"><span class="lock-icon">●</span><span class="lock-label">Environment</span><span class="lock-val">${esc(d.environment.substring(0,120))}...</span></div>
-      <div class="lock-row"><span class="lock-icon">●</span><span class="lock-label">Style</span><span class="lock-val">${esc(d.style.substring(0,100))}...</span></div>
-      <div class="lock-row"><span class="lock-icon">●</span><span class="lock-label">Lighting</span><span class="lock-val">${esc(d.lighting.substring(0,100))}...</span></div>
-      <div class="lock-row"><span class="lock-icon">●</span><span class="lock-label">Time</span><span class="lock-val">${esc(d.timeOfDay)}</span></div>
-      <div class="lock-row"><span class="lock-icon">●</span><span class="lock-label">Negative</span><span class="lock-val">${esc(d.negative.substring(0,120))}...</span></div>
-    </div>
-  </div>
-  <div class="scenes">`;
-
+function render(d,ratio){
+  let h=`<div class="output"><div class="out-header"><div class="out-title"><div class="live"></div>${esc(d.title)}</div><div class="out-actions"><button class="out-btn" onclick="copyAll()">Copy All</button><button class="out-btn" onclick="dlJSON()">Export JSON</button></div></div><div class="meta-row"><div class="meta-pill"><span class="label">Ratio</span><span class="val">${ratio}</span></div><div class="meta-pill"><span class="label">Scenes</span><span class="val">${d.scenes.length}</span></div><div class="meta-pill"><span class="label">Detail</span><span class="val">Ultra</span></div></div><div class="consist-panel" onclick="this.classList.toggle('open')"><div class="consist-head"><span>10-Layer Consistency Lock</span><span class="arrow">▼</span></div><div class="consist-body"><div class="lock-row"><span class="lock-icon">●</span><span class="lock-label">Character</span><span class="lock-val">${esc(d.character.substring(0,150))}...</span></div><div class="lock-row"><span class="lock-icon">●</span><span class="lock-label">Environment</span><span class="lock-val">${esc(d.environment.substring(0,150))}...</span></div><div class="lock-row"><span class="lock-icon">●</span><span class="lock-label">Style</span><span class="lock-val">${esc(d.style.substring(0,120))}...</span></div><div class="lock-row"><span class="lock-icon">●</span><span class="lock-label">Lighting</span><span class="lock-val">${esc(d.lighting.substring(0,120))}...</span></div><div class="lock-row"><span class="lock-icon">●</span><span class="lock-label">Time</span><span class="lock-val">${esc(d.timeOfDay)}</span></div></div></div><div class="scenes">`;
   d.scenes.forEach((s,i)=>{
-    h += `<div class="scene">
-      <div class="scene-head">
-        <span class="scene-idx">${String(s.id).padStart(2,'0')}</span>
-        <span class="scene-name">${esc(s.name)}</span>
-        <span class="scene-type">${s.shotType}</span>
-        <button class="scene-copy" onclick="copyOne(this,${i})">Copy</button>
-      </div>
-      <div class="scene-body">
-        <div class="scene-text" id="sc-${i}">${esc(s.prompt)}</div>
-        <div class="neg-prompt">${esc(s.neg)}</div>
-      </div>
-    </div>`;
+    const wc=s.prompt.split(/\s+/).length;
+    h+=`<div class="scene"><div class="scene-head"><span class="scene-idx">${String(s.id).padStart(2,'0')}</span><span class="scene-name">${esc(s.name)}</span><span class="scene-type">${s.shotType}</span><button class="scene-copy" onclick="copyOne(this,${i})">Copy</button></div><div class="scene-body"><div class="scene-text" id="sc-${i}">${esc(s.prompt)}</div><div class="word-count">${wc} words</div><div class="neg-prompt">${esc(s.neg)}</div></div></div>`;
   });
-
-  h += `</div><div class="copy-bar"><button class="copy-all" onclick="copyAll()">Copy All Prompts</button></div></div>`;
-  out.innerHTML=h;
-  out.scrollIntoView({behavior:'smooth',block:'start'});
-  window._d=d;
+  h+=`</div><div class="copy-bar"><button class="copy-all" onclick="copyAll()">Copy All Prompts</button></div></div>`;
+  out.innerHTML=h;out.scrollIntoView({behavior:'smooth',block:'start'});window._d=d;
 }
 
 function copyOne(btn,i){navigator.clipboard.writeText($('sc-'+i).textContent).then(()=>{btn.textContent='Done';btn.classList.add('done');setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('done')},1500)})}
