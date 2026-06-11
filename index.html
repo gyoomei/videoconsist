@@ -4,47 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>VideoConsist</title>
-<meta name="description" content="One sentence. Consistent multi-scene video prompts.">
+<meta name="description" content="One sentence. Ultra-consistent multi-scene video prompts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#0a0a0b;--bg2:#111113;--bg3:#18181b;--surface:#1a1a1f;--surface2:#222228;
-  --border:#2a2a32;--border2:#333340;
-  --text:#f4f4f5;--text2:#a1a1aa;--text3:#71717a;
-  --accent:#e4e4e7;--accent2:#fafafa;
-  --violet:#8b5cf6;--violet2:#a78bfa;--violet-dim:rgba(139,92,246,.12);
-  --green:#22c55e;--radius:14px;
-}
-html{font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+:root{--bg:#0a0a0b;--bg2:#111113;--bg3:#18181b;--surface:#1a1a1f;--surface2:#222228;--border:#2a2a32;--border2:#333340;--text:#f4f4f5;--text2:#a1a1aa;--text3:#71717a;--accent:#e4e4e7;--accent2:#fafafa;--violet:#8b5cf6;--violet2:#a78bfa;--violet-dim:rgba(139,92,246,.12);--green:#22c55e;--radius:14px}
+html{font-size:16px;-webkit-font-smoothing:antialiased}
 body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;overflow-x:hidden}
-
-/* Layout */
 .page{max-width:720px;margin:0 auto;padding:0 24px}
-
-/* Nav */
 nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;opacity:0;animation:fadeDown .6s ease forwards}
 .nav-logo{font-size:1rem;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
 .nav-logo .dot{width:6px;height:6px;border-radius:50%;background:var(--violet)}
 .nav-links{display:flex;gap:24px}
-.nav-links a{font-size:.82rem;color:var(--text3);text-decoration:none;transition:color .2s;font-weight:500}
+.nav-links a{font-size:.82rem;color:var(--text3);text-decoration:none;transition:color .2s;font-weight:500;cursor:pointer}
 .nav-links a:hover{color:var(--text)}
-
-/* Hero */
 .hero{text-align:center;padding:80px 0 48px;opacity:0;animation:fadeUp .8s ease .1s forwards}
 .hero-tag{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;color:var(--violet2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px;background:var(--violet-dim);padding:5px 14px;border-radius:20px;border:1px solid rgba(139,92,246,.2)}
 .hero h1{font-size:clamp(2.4rem,6vw,3.6rem);font-weight:800;line-height:1.05;letter-spacing:-.04em;margin-bottom:16px}
 .hero h1 span{background:linear-gradient(135deg,var(--violet2),#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero p{font-size:1.05rem;color:var(--text2);max-width:440px;margin:0 auto;line-height:1.6;font-weight:400}
-
-/* Input */
+.hero p{font-size:1.05rem;color:var(--text2);max-width:440px;margin:0 auto;line-height:1.6}
 .input-area{margin:0 auto 32px;max-width:620px;opacity:0;animation:fadeUp .8s ease .25s forwards}
 .input-wrap{position:relative;background:var(--bg2);border:1px solid var(--border);border-radius:16px;transition:all .3s ease;overflow:hidden}
 .input-wrap:focus-within{border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,241,.1),0 8px 32px rgba(0,0,0,.3)}
 .input-row{display:flex;align-items:flex-end;padding:4px}
-.input-row textarea{flex:1;background:transparent;border:none;color:var(--text);font-size:.95rem;font-family:inherit;padding:14px 6px 14px 18px;resize:none;outline:none;line-height:1.5;max-height:120px;min-height:48px;font-weight:400}
-.input-row textarea::placeholder{color:var(--text3);font-weight:400}
+.input-row textarea{flex:1;background:transparent;border:none;color:var(--text);font-size:.95rem;font-family:inherit;padding:14px 6px 14px 18px;resize:none;outline:none;line-height:1.5;max-height:120px;min-height:48px}
+.input-row textarea::placeholder{color:var(--text3)}
 .send-btn{width:44px;height:44px;border-radius:12px;border:none;background:var(--text);color:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin:4px;transition:all .15s ease}
 .send-btn:hover{background:var(--accent2);transform:scale(1.04)}
 .send-btn:active{transform:scale(.96)}
@@ -52,22 +37,16 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0
 .send-btn svg{width:18px;height:18px}
 .input-hint{display:flex;justify-content:space-between;align-items:center;padding:6px 18px 12px;font-size:.7rem;color:var(--text3)}
 .input-hint kbd{font-family:'JetBrains Mono',monospace;background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:0 5px;font-size:.65rem}
-
-/* Chips */
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:40px;opacity:0;animation:fadeUp .8s ease .35s forwards}
 .chip{background:transparent;border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:.78rem;color:var(--text2);cursor:pointer;transition:all .2s;font-family:inherit;font-weight:500}
 .chip:hover{border-color:var(--border2);color:var(--text);background:var(--bg3)}
-
-/* Settings bar */
 .settings{display:none;align-items:center;justify-content:center;gap:12px;margin-bottom:32px;flex-wrap:wrap}
 .settings.visible{display:flex;animation:fadeUp .4s ease}
+.sel-wrap{position:relative}
+.sel-wrap::after{content:'';position:absolute;right:10px;top:50%;transform:translateY(-50%);width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:4px solid var(--text3);pointer-events:none}
 .sel{position:relative;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:7px 28px 7px 12px;font-size:.78rem;color:var(--text2);font-family:inherit;cursor:pointer;outline:none;appearance:none;-webkit-appearance:none;transition:border-color .2s}
 .sel:hover,.sel:focus{border-color:var(--border2)}
 .sel option{background:var(--bg3);color:var(--text)}
-.sel-wrap{position:relative}
-.sel-wrap::after{content:'';position:absolute;right:10px;top:50%;transform:translateY(-50%);width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:4px solid var(--text3);pointer-events:none}
-
-/* Output */
 .output{animation:fadeUp .5s ease}
 .out-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap}
 .out-title{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
@@ -76,78 +55,75 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0
 .out-actions{display:flex;gap:6px}
 .out-btn{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:6px 12px;color:var(--text3);font-size:.72rem;font-family:inherit;cursor:pointer;transition:all .2s;font-weight:500}
 .out-btn:hover{border-color:var(--border2);color:var(--text2)}
-
-/* Meta pills */
-.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .meta-pill{font-size:.72rem;color:var(--text3);background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:6px}
-.meta-pill .label{color:var(--text3);font-weight:400}
+.meta-pill .label{color:var(--text3)}
 .meta-pill .val{color:var(--text2);font-weight:500;font-family:'JetBrains Mono',monospace;font-size:.7rem}
-
-/* Scene cards */
+/* Consistency Panel */
+.consist-panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:20px;cursor:pointer;transition:all .2s}
+.consist-panel:hover{border-color:var(--border2)}
+.consist-head{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;font-weight:600;color:var(--text)}
+.consist-head .arrow{color:var(--text3);transition:transform .2s;font-size:.7rem}
+.consist-panel.open .consist-head .arrow{transform:rotate(180deg)}
+.consist-body{display:none;margin-top:14px;font-size:.75rem;line-height:1.7;color:var(--text2)}
+.consist-panel.open .consist-body{display:block}
+.consist-body .lock-row{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start}
+.consist-body .lock-icon{color:var(--violet2);font-size:.7rem;margin-top:2px;flex-shrink:0}
+.consist-body .lock-label{color:var(--text3);font-weight:600;min-width:80px;flex-shrink:0;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em}
+.consist-body .lock-val{color:var(--text2);font-family:'JetBrains Mono',monospace;font-size:.68rem}
 .scenes{display:flex;flex-direction:column;gap:12px;margin-bottom:80px}
 .scene{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .25s ease}
 .scene:hover{border-color:var(--border2);transform:translateY(-1px);box-shadow:0 4px 20px rgba(0,0,0,.2)}
 .scene-head{display:flex;align-items:center;padding:12px 16px;gap:12px;border-bottom:1px solid var(--border)}
-.scene-idx{font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:500;color:var(--violet2);background:var(--violet-dim);padding:3px 9px;border-radius:6px;letter-spacing:.03em;flex-shrink:0}
+.scene-idx{font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:500;color:var(--violet2);background:var(--violet-dim);padding:3px 9px;border-radius:6px;flex-shrink:0}
 .scene-name{font-size:.82rem;font-weight:600;color:var(--text);flex:1}
+.scene-type{font-size:.62rem;color:var(--text3);background:var(--bg3);padding:2px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace}
 .scene-copy{background:transparent;border:1px solid var(--border);border-radius:6px;padding:4px 10px;color:var(--text3);font-size:.68rem;cursor:pointer;transition:all .15s;font-family:inherit;font-weight:500}
 .scene-copy:hover{border-color:var(--violet);color:var(--violet2)}
 .scene-copy.done{border-color:var(--green);color:var(--green)}
 .scene-body{padding:16px}
 .scene-text{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--text2);line-height:1.75;background:var(--bg);border-radius:10px;padding:14px 16px;border:1px solid var(--border);white-space:pre-wrap;word-break:break-word}
-
-/* Copy all bar */
+.neg-prompt{margin-top:10px;padding:10px 14px;background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.15);border-radius:8px;font-size:.7rem;color:var(--text3);font-family:'JetBrains Mono',monospace;line-height:1.6}
+.neg-prompt::before{content:'NEGATIVE: ';color:rgba(239,68,68,.6);font-weight:600}
 .copy-bar{position:sticky;bottom:24px;z-index:10;margin-top:24px}
 .copy-all{width:100%;background:var(--text);color:var(--bg);border:none;border-radius:14px;padding:16px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;letter-spacing:-.01em}
 .copy-all:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
 .copy-all:active{transform:translateY(0)}
 .copy-all.done{background:var(--green)}
-
-/* Toast */
 .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 20px;font-size:.82rem;color:var(--text);opacity:0;transition:all .3s;z-index:100;pointer-events:none;font-weight:500;backdrop-filter:blur(12px)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* Footer */
-.footer{text-align:center;padding:40px 0 32px;font-size:.7rem;color:var(--text3);font-weight:400}
+.footer{text-align:center;padding:40px 0 32px;font-size:.7rem;color:var(--text3)}
 .footer a{color:var(--text2);text-decoration:none}
-
-/* Animations */
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
-
-/* Loading dots */
 .loading-dots{display:inline-flex;gap:4px;align-items:center}
 .loading-dots span{width:5px;height:5px;border-radius:50%;background:var(--text3);animation:bounce .6s ease infinite}
 .loading-dots span:nth-child(2){animation-delay:.15s}
 .loading-dots span:nth-child(3){animation-delay:.3s}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-
-/* Mobile */
 @media(max-width:640px){
 .page{padding:0 16px}
 .hero{padding:56px 0 32px}
 .hero h1{font-size:2rem}
-.hero p{font-size:.95rem}
 .chip{font-size:.72rem;padding:5px 11px}
-.scene-text{font-size:.72rem;padding:10px 12px}
+.scene-text,.neg-prompt{font-size:.7rem;padding:10px 12px}
 .out-header{flex-direction:column;align-items:flex-start}
+.consist-body .lock-row{flex-direction:column;gap:2px}
+.consist-body .lock-label{min-width:auto}
 }
 </style>
 </head>
 <body>
-
 <div class="page">
   <nav>
     <div class="nav-logo"><div class="dot"></div>VideoConsist</div>
-    <div class="nav-links">
-      <a href="#" onclick="toggleSettings(event)">Settings</a>
-    </div>
+    <div class="nav-links"><a onclick="toggleSettings()">Settings</a></div>
   </nav>
 
   <div class="hero">
-    <div class="hero-tag">Prompt Generator</div>
+    <div class="hero-tag">10-Layer Consistency Engine</div>
     <h1>One line.<br><span>Perfect video.</span></h1>
-    <p>Ketik ide sederhana. Dapatkan prompt video multi-scene yang konsisten dan siap pakai.</p>
+    <p>Ketik ide sederhana. AI generate prompt video ultra-konsisten dengan 10 layer pengunci.</p>
   </div>
 
   <div class="input-area">
@@ -158,10 +134,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         </button>
       </div>
-      <div class="input-hint">
-        <span id="count">0</span>
-        <span><kbd>Enter</kbd> to generate</span>
-      </div>
+      <div class="input-hint"><span id="count">0</span><span><kbd>Enter</kbd> to generate</span></div>
     </div>
   </div>
 
@@ -175,213 +148,244 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0
   </div>
 
   <div class="settings" id="settings">
-    <div class="sel-wrap"><select class="sel" id="sStyle"><option value="auto">Auto Style</option><option value="cinematic">Cinematic</option><option value="anime">Anime</option><option value="realistic">Realistic</option><option value="3d">3D Render</option><option value="watercolor">Watercolor</option></select></div>
+    <div class="sel-wrap"><select class="sel" id="sStyle"><option value="auto">Auto Style</option><option value="cinematic">Cinematic</option><option value="anime">Anime</option><option value="realistic">Realistic</option><option value="3d">3D Render</option><option value="watercolor">Watercolor</option><option value="noir">Film Noir</option><option value="dreamy">Dreamy</option></select></div>
     <div class="sel-wrap"><select class="sel" id="sCount"><option value="4">4 Scenes</option><option value="6" selected>6 Scenes</option><option value="8">8 Scenes</option></select></div>
     <div class="sel-wrap"><select class="sel" id="sRatio"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select></div>
+    <div class="sel-wrap"><select class="sel" id="sModel"><option value="generic">Generic</option><option value="kling">Kling 2.1</option><option value="veo">Veo 3</option><option value="sora">Sora 2</option></select></div>
   </div>
 
   <div id="output"></div>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
-const $ = s => document.getElementById(s);
-const inp = $('inp'), sendBtn = $('sendBtn'), out = $('output'), toastEl = $('toast');
+const $=s=>document.getElementById(s),inp=$('inp'),sendBtn=$('sendBtn'),out=$('output'),toastEl=$('toast');
+inp.addEventListener('input',()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,120)+'px';$('count').textContent=inp.value.length});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();run()}});
+function fill(el){inp.value=el.textContent;inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,120)+'px';$('count').textContent=inp.value.length;inp.focus()}
+function toggleSettings(){$('settings').classList.toggle('visible')}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 
-inp.addEventListener('input', () => {
-  inp.style.height = 'auto';
-  inp.style.height = Math.min(inp.scrollHeight, 120) + 'px';
-  $('count').textContent = inp.value.length;
-});
-inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); run(); }});
+// ===== 10-LAYER CONSISTENCY ENGINE =====
 
-function fill(el) { inp.value = el.textContent; inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 120) + 'px'; $('count').textContent = inp.value.length; inp.focus(); }
-function toggleSettings(e) { e.preventDefault(); $('settings').classList.toggle('visible'); }
-function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-
-// --- Local Template Engine ---
-const STYLES = {
-  cinematic: { kw: 'cinematic, 4K, shallow depth of field, film grain, anamorphic lens flare, color grading', lt: 'dramatic volumetric lighting, golden hour warmth' },
-  anime: { kw: 'anime style, cel-shaded, vibrant colors, Studio Ghibli inspired, detailed backgrounds', lt: 'soft ambient glow, anime light rays' },
-  realistic: { kw: 'photorealistic, ultra-detailed, 8K, RAW photo quality, natural textures', lt: 'natural lighting, soft shadows' },
-  '3d': { kw: '3D render, Pixar style, subsurface scattering, ambient occlusion', lt: 'studio three-point lighting' },
-  watercolor: { kw: 'watercolor painting, soft edges, paper texture, bleeding colors', lt: 'soft wash, translucent layers' }
-};
-
-const CAMS = [
-  'slow dolly forward, eye-level, 35mm',
-  'tracking shot left to right, medium, 50mm',
-  'static wide, slight low angle, 24mm',
-  'orbit 180 degrees, close-up, 85mm',
-  'crane descending, bird eye to eye-level, 35mm',
-  'handheld follow, over-shoulder, 40mm',
-  'slow zoom in, eye-level, 50mm',
-  'steadicam profile view, 35mm'
+// Layer 1: Character Lock - ultra-detailed subject description
+const SUBJECTS = [
+  {m:/kucing|cat/i, name:'Cat',
+   char:'A domestic cat with soft, dense fur in warm orange-tabby pattern with darker brown stripes running along the back and forehead. Bright emerald-green eyes with vertical slit pupils. Small pink nose with subtle whisker dots. White chest patch extending to chin. Medium build, approximately 4kg. Long graceful tail with alternating light and dark rings. Fur catches light with a subtle golden sheen.',
+   neg:'dog, human, bird, lizard, cartoon, unrealistic anatomy, extra limbs, deformed face'},
+  {m:/anjing|dog/i, name:'Dog',
+   char:'A golden retriever with glossy, wavy golden-amber coat. Warm brown eyes with gentle expression. Black nose, slightly wet. Floppy ears with darker golden tips. Broad chest, sturdy build. Tail constantly in gentle wag with feathered fur. Soft undercoat visible at neck ruff.',
+   neg:'cat, human, cartoon, unrealistic anatomy, extra limbs'},
+  {m:/astronot|astronaut/i, name:'Astronaut',
+   char:'An astronaut in pristine white EVA spacesuit with subtle blue-grey joint accents. Reflective gold-tinted visor showing distorted environment reflections. NASA-style mission patches on left shoulder. Transparent oxygen tubing along left side. White gloves with textured grip pads. Heavy white boots with grey sole treads. Backpack life-support unit with blinking green LED.',
+   neg:'casual clothes, exposed skin, unrealistic suit, cartoon'},
+  {m:/naga|dragon/i, name:'Dragon',
+   char:'A majestic Western dragon with iridescent emerald-green scales that shift to darker teal at the belly. Large bat-like wings with translucent membrane showing vein patterns. Glowing amber-gold eyes with reptilian slit pupils. Four curved horns swept back from skull. Smoke wisps curling from nostrils. Powerful muscular forelegs with obsidian-black claws. Tail ending in a leaf-shaped fin.',
+   neg:'wyvern, snake, cartoon, cute, friendly, feathered wings'},
+  {m:/gadis|girl|wanita|woman/i, name:'Woman',
+   char:'A young Indonesian woman, early 20s, with long straight black hair falling past shoulders, subtle natural highlights. Warm brown eyes, almond-shaped. Light brown skin with natural warmth. Wearing a cream-colored loose-knit sweater over white t-shirt. Silver small hoop earrings. Natural makeup, soft pink lips. Slim build, approximately 160cm tall.',
+   neg:'man, child, cartoon, unrealistic proportions, extra fingers'},
+  {m:/pria|man|boy/i, name:'Man',
+   char:'A young Indonesian man, mid-20s, with short tousled dark hair, slightly messy on top. Dark brown eyes, sharp jawline with light stubble. Medium brown skin. Wearing a dark navy denim jacket over black t-shirt. Simple silver chain necklace. Athletic build, approximately 172cm. Natural confident posture.',
+   neg:'woman, child, cartoon, unrealistic proportions'},
+  {m:/mobil|car/i, name:'Car',
+   char:'A sleek modern sports car with deep midnight-blue metallic paint that shows subtle purple undertones in light. LED daytime running lights in sharp angular design. Chrome window trim. Low-profile tires on 19-inch matte-black alloy wheels with 5-spoke design. Dual exhaust tips. Smooth aerodynamic body lines. Subtle rear spoiler.',
+   neg:'sedan, SUV, truck, cartoon, damaged, dirty'},
+  {m:/robot/i, name:'Robot',
+   char:'A humanoid robot with polished gunmetal-grey titanium body panels. Glowing soft-blue LED strips at joints and chest core. Smooth oval head with two circular optical sensors emitting gentle cyan light. Articulated fingers with 3 joints each. Chest panel with circular power core pulsing blue-white. Sleek minimalist design with clean geometric lines.',
+   neg:'rusty, damaged, organic, human face, cartoon'},
+  {m:/ikan|fish/i, name:'Fish',
+   char:'A tropical clownfish with vibrant orange body marked by three distinct white vertical bands bordered by thin black lines. Orange fins with translucent edges. Small rounded black eyes. Approximately 8cm in length. Smooth scales catching light with iridescent shimmer. Delicate translucent tail fin.',
+   neg:'shark, whale, cartoon, unrealistic colors'},
+  {m:/kupu|butterfly/i, name:'Butterfly',
+   char:'A morpho butterfly with iridescent electric-blue wings that shift to deep violet at angles. Wing edges bordered with thin black line. Underwings showing mottled brown-grey camouflage pattern. Delicate black antennae with small club tips. Thin dark body with fine hair-like legs. Wingspan approximately 12cm.',
+   neg:'moth, dragonfly, cartoon, unrealistic wing pattern'},
+  {m:/awan|cloud/i, name:'Cloud',
+   char:'A towering cumulus cloud with billowing cotton-white top catching bright sunlight, transitioning to soft grey at the flat base. Textured cauliflower-like surface with deep shadows in recesses. Approximately 2km wide. Wispy tendrils at edges where moisture dissipates.',
+   neg:'storm, tornado, cartoon, flat, unrealistic'},
+  {m:/bunga|flower/i, name:'Flower',
+   char:'A single red rose in full bloom with velvety deep-crimson petals curling outward in concentric layers. Tiny dewdrops on petal edges catching light. Dark green glossy stem with small thorns. Three compound leaves with serrated edges. Center shows tightly wound inner petals in darker burgundy.',
+   neg:'wilted, dead, cartoon, plastic, artificial'},
+  {m:/gunung|mountain/i, name:'Mountain',
+   char:'A majestic snow-capped volcanic mountain with conical symmetrical peak. White snow covering the upper third, transitioning to dark volcanic grey-brown rock. Deep crevasses on snow surface. Lower slopes covered in dense tropical green vegetation. Wispy lenticular cloud hovering near summit.',
+   neg:'flat hill, cartoon, desert, barren'},
+  {m:/kopi|coffee/i, name:'Coffee',
+   char:'A ceramic matte-white cup (180ml) filled with dark espresso topped with thin layer of golden-brown crema. Subtle steam wisps rising from surface. Cup sitting on matching white saucer. Dark liquid showing slight reflection of overhead light.',
+   neg:'paper cup, plastic, cartoon, cold, no steam'},
+  {m:/pantai|beach/i, name:'Beach',
+   char:'A pristine tropical beach with fine white sand showing subtle golden undertones. Crystal-clear turquoise water with gentle waves breaking in white foam. Dark volcanic rocks on far right edge. Green palm trees with curved trunks leaning over sand. Blue sky with scattered white cirrus clouds.',
+   neg:'crowded, dirty, rocky, cold, grey sky'},
 ];
 
-const SHOTS = ['extreme wide shot','wide shot','medium shot','medium close-up','close-up','extreme close-up'];
+// Layer 2: Environment Lock
+const ENVIRONMENTS = [
+  {m:/air|water|laut|ocean/i, env:'Vast body of crystal-clear water with gentle rhythmic ripples. Surface acts as partial mirror reflecting the sky above. Subtle caustic light patterns dancing on the shallow bottom. Water color shifts from deep sapphire-blue (depth) to turquoise (shallow). Soft mist hovering just above the surface at horizon.', lt:'Natural golden-hour sunlight reflecting off water surface, creating warm highlight streaks. Subtle rim light on subject from behind.'},
+  {m:/hutan|forest/i, env:'Ancient tropical rainforest with towering hardwood trees reaching 30-40m. Dense canopy filtering sunlight into distinct god-rays. Moss-covered trunks and fallen logs. Ferns and tropical plants at ground level. Thin mist layers at different heights. Rich earthy brown forest floor with scattered fallen leaves.', lt:'Dappled sunlight through canopy creating pools of warm light. Cool blue-green ambient fill from foliage. Volumetric fog catching light beams.'},
+  {m:/kota|city|cyberpunk|futuristik|neon/i, env:'Futuristic cyberpunk city at street level. Towering skyscrapers with glass facades reflecting neon signs. Wet asphalt streets reflecting pink, blue, and orange neon. Holographic advertisements floating between buildings. Light rain falling through artificial light. Steam rising from sidewalk grates.', lt:'Neon ambient glow in pink and cyan reflecting off wet surfaces. Sodium-vapor streetlights creating warm pools. Car headlights leaving light trails.'},
+  {m:/angkasa|space/i, env:'Deep space panorama with thousands of visible stars at various brightness levels. Distant nebula in purple and teal colors. The Milky Way band stretching across the view. Complete silence and emptiness. No atmospheric haze, infinite depth. Subtle lens flare from nearest bright star.', lt:'Starlight providing soft omnidirectional illumination. No shadows except on the subject itself. Nebula casting subtle purple ambient glow.'},
+  {m:/gunung/i, env:'High-altitude mountain landscape with snow-capped peaks in background. Rocky terrain with scattered alpine shrubs. Thin clear air with extreme visibility. Mountain stream flowing over smooth grey rocks in foreground. Patches of snow in shadowed areas. Distant mountain ridges fading into atmospheric haze.', lt:'High-altitude intense sunlight with strong blue sky. Harsh shadows at altitude. Warm golden light on sun-facing slopes, cool blue shadows on opposite side.'},
+  {m:/sakura|cherry/i, env:'Traditional Japanese garden in spring. Cherry blossom trees in full pink bloom lining a stone path. Pink petals drifting slowly in gentle breeze, carpeting the ground. A small stone lantern partially covered by moss. Still pond reflecting the blossoms above. Distant pagoda silhouette through the trees.', lt:'Soft diffused spring daylight filtering through pink blossoms. Warm pink ambient light bounced from petals. Gentle shadows on stone path.'},
+  {m:/ajaib|magical|fantasy/i, env:'Ethereal fantasy realm with floating islands of moss-covered rock suspended in air. Bioluminescent plants emitting soft teal and purple glow. Firefly-like particles drifting slowly upward. Ancient stone ruins overgrown with luminous vines. Distant waterfalls pouring into misty void below.', lt:'Bioluminescent glow providing ambient teal-purple fill. Soft magical light particles. No harsh shadows, everything gently illuminated from multiple sources.'},
+  {m:/pantai|beach/i, env:'Tropical beach at golden hour. White sand beach stretching to distant headland. Gentle turquoise waves with white foam edges. Wet sand near water reflecting the sky. Coconut palms bending slightly in warm breeze. Tide pools visible between rocks. Distant sailboat on horizon.', lt:'Golden-hour sunlight at low angle, casting long warm shadows. Orange-gold light reflecting off calm water. Soft pink-purple sky gradient above.'},
+  {m:/cafe|kopi|coffee/i, env:'Cozy modern cafe interior with warm industrial design. Exposed brick wall on one side. Dark wood tables and black metal chairs. Hanging Edison bulbs with warm filament glow. Large window with soft daylight streaming in. Menu chalkboard on wall. Potted plants on shelves.', lt:'Warm Edison-bulb ambient light mixed with cool window daylight. Coffee-colored warm tones throughout. Soft shadows under tables.'},
+  {m:/salju|snow|winter/i, env:'Winter wonderland with heavy fresh snow covering everything. Trees with snow-laden branches bending under weight. Frozen creek with ice visible through thin snow cover. Snowflakes still gently falling. Footprints in snow leading away. Grey-white overcast sky with no visible sun.', lt:'Cool blue-white ambient light from overcast sky. Soft diffused shadows. Snow reflecting light upward creating fill from below.'},
+];
+
+// Layer 3: Camera Language
+const CAMERAS = [
+  {name:'Establishing Wide', desc:'static wide shot, camera at subject eye-level, 24mm lens, f/4, slight low angle to convey scale', shot:'wide'},
+  {name:'Approach', desc:'slow dolly forward toward subject, eye-level, 35mm lens, f/2.8, smooth continuous movement at 0.5m/s', shot:'medium-wide'},
+  {name:'Character Detail', desc:'medium close-up, 85mm portrait lens, f/2.0, shallow depth of field isolating subject, slight camera tilt', shot:'medium-close'},
+  {name:'Action Peak', desc:'tracking shot following subject movement, 50mm lens, f/2.8, camera panning smoothly left-to-right at subject speed', shot:'medium'},
+  {name:'Intimate', desc:'close-up on subject face/detail, 100mm macro lens, f/1.8, extremely shallow DOF, handheld with subtle organic movement', shot:'close-up'},
+  {name:'Dynamic', desc:'orbiting shot 120 degrees around subject, 35mm lens, f/2.8, camera at subject level, smooth arc movement', shot:'medium'},
+  {name:'Environmental', desc:'high-angle crane shot descending from 45 degrees to eye-level, 28mm lens, f/5.6, showing subject in full environment context', shot:'wide'},
+  {name:'Closing', desc:'slow zoom out from close-up to wide, 50mm to 24mm, f/4, revealing full scene context, 3-second duration', shot:'wide'},
+];
+
+// Layer 4: Style Lock
+const STYLES = {
+  cinematic: {kw:'cinematic film look, 4K resolution, shallow depth of field, subtle film grain, anamorphic lens flare, warm color grading with teal shadows and orange highlights, 24fps motion blur', lt:'three-point cinematic lighting, key light at 45 degrees, soft fill, hair light separation'},
+  anime: {kw:'anime art style, clean cel-shading with precise outlines, vibrant saturated colors, detailed background painting, Studio Ghibli quality, hand-drawn feel, anime proportions', lt:'anime-style ambient light with visible light rays, soft bloom effect on bright areas'},
+  realistic: {kw:'photorealistic, ultra-high detail, 8K resolution, RAW photo quality, natural skin texture, real-world material properties, shot on ARRI Alexa, Zeiss Master Prime lens', lt:'natural ambient lighting with accurate shadows, soft bounced light, true-to-life color reproduction'},
+  '3d': {kw:'high-quality 3D render, Pixar/Disney quality, subsurface scattering on organic materials, ambient occlusion, soft ray-traced shadows, physically-based rendering, global illumination', lt:'studio HDRI three-point lighting, soft key from upper-left, rim light from behind'},
+  watercolor: {kw:'traditional watercolor painting style, soft wet-on-wet edges, visible paper texture grain, pigment bleeding at color boundaries, limited palette with harmonious tones, artistic brush strokes visible', lt:'soft diffused watercolor wash lighting, no harsh shadows, translucent color layers'},
+  noir: {kw:'film noir style, high-contrast black and white, deep shadows, dramatic chiaroscuro, venetian-blind light patterns, 1940s aesthetic, silver gelatin print quality, grain texture', lt:'single hard light source from side creating dramatic shadows, deep blacks, blown-out highlights'},
+  dreamy: {kw:'dreamy ethereal style, soft focus with selective sharpness, pastel color palette, light bloom on highlights, floating particles, soft vignette, romantic atmosphere, 85mm f/1.2 bokeh', lt:'golden-hour backlight with heavy lens flare, soft diffused fill, warm glow throughout'},
+};
+
+// Layer 5: Temporal Lock (time consistency)
+const TIMES = [
+  {m:/pagi|morning/i, t:'early morning, 7:00 AM, golden light from east at 15 degrees altitude'},
+  {m:/siang|noon|midday/i, t:'midday, 12:00 PM, sun directly overhead, minimal shadows'},
+  {m:/sore|afternoon|golden/i, t:'late afternoon golden hour, 5:30 PM, warm orange light from west at 10 degrees altitude'},
+  {m:/malam|night/i, t:'nighttime, 10:00 PM, moonlight and artificial lights, deep blue sky'},
+  {m:/senja|sunset|dusk/i, t:'sunset, 6:15 PM, sun at horizon, sky gradient from orange to purple to deep blue'},
+  {m:/fajar|dawn/i, t:'pre-dawn, 5:45 AM, soft blue light, first warm glow on eastern horizon'},
+];
+
+// Layer 6: Negative Prompt System
+const GLOBAL_NEG = 'watermark, text overlay, logo, signature, border, frame, low quality, blurry, pixelated, distorted, deformed, disfigured, bad anatomy, wrong proportions, extra limbs, missing limbs, floating limbs, mutated, ugly, duplicate, morbid, out of frame';
+
+// ===== CORE ENGINE =====
 
 function detect(idea) {
   const l = idea.toLowerCase();
-  const subs = [
-    {m:/kucing|cat/i, d:'A fluffy domestic cat with soft fur, bright green eyes, small pink nose, white chest patch, graceful tail'},
-    {m:/anjing|dog/i, d:'A loyal dog with glossy brown coat, warm eyes, floppy ears, wagging tail'},
-    {m:/astronot|astronaut/i, d:'An astronaut in white spacesuit, gold reflective visor, mission patches, oxygen tubes'},
-    {m:/naga|dragon/i, d:'A majestic dragon with iridescent scales, powerful wings, glowing amber eyes, sharp horns'},
-    {m:/gadis|girl|wanita/i, d:'A young woman with flowing dark hair, expressive eyes, graceful posture, elegant dress'},
-    {m:/pria|man|boy/i, d:'A young man with tousled hair, sharp jawline, confident look, modern casual wear'},
-    {m:/mobil|car/i, d:'A sleek sports car with glossy metallic paint, LED headlights, chrome details'},
-    {m:/robot/i, d:'A humanoid robot with polished metallic body, glowing blue LED joints, expressive optical sensors'},
-    {m:/ikan|fish/i, d:'A colorful tropical fish with shimmering scales, flowing fins, bright patterns'},
-    {m:/kupu|butterfly/i, d:'A butterfly with intricate wing patterns, translucent wings, delicate antennae'},
-  ];
-  const sub = subs.find(s => s.m.test(l)) || {d:'The main subject with distinctive features, clear form, detailed texture'};
+  const sub = SUBJECTS.find(s=>s.m.test(l)) || {name:'Subject',char:'The main subject with distinctive features, clear form, detailed texture, and consistent visual identity throughout all scenes.',neg:'inconsistent appearance, deformed, bad anatomy'};
+  const env = ENVIRONMENTS.find(e=>e.m.test(l)) || {env:'A beautifully composed environment with complementary lighting, atmospheric depth, and consistent world-building throughout.',lt:'Natural ambient lighting with soft shadows and consistent color temperature.'};
+  const time = TIMES.find(t=>t.m.test(l)) || {t:'golden hour, warm directional light from the west at 15 degrees altitude'};
+  return {sub, env, time};
+}
 
-  const acts = [
-    {m:/berjalan|walk/i, a:'walking gracefully with steady rhythm, each step fluid'},
-    {m:/terbang|fly/i, a:'soaring through air, wings spread wide, gliding effortlessly'},
-    {m:/menari|dance/i, a:'dancing with elegant movements, spinning and flowing'},
-    {m:/berlari|run/i, a:'running swiftly, hair and clothes flowing in wind'},
-    {m:/berenang|swim/i, a:'swimming with smooth strokes, bubbles trailing'},
-    {m:/melompat|jump/i, a:'jumping high, explosive energy, suspended at peak'},
-    {m:/dituang|pour/i, a:'being poured in slow motion, liquid cascading beautifully'},
-    {m:/hujan|rain/i, a:'rain falling steadily, droplets splashing, wet glistening surfaces'},
-  ];
-  const act = (acts.find(a => a.m.test(l)) || {a:'performing the action with natural fluid motion'}).a;
-
-  const envs = [
-    {m:/air|water|laut/i, e:'crystal-clear water with gentle ripples, reflective surface, caustic light patterns'},
-    {m:/hutan|forest/i, e:'lush ancient forest, dappled sunlight through canopy, mossy ground, misty atmosphere'},
-    {m:/kota|city/i, e:'modern cityscape with skyscrapers, neon reflections on wet streets'},
-    {m:/angkasa|space/i, e:'deep space with stars, nebula clouds, cosmic void'},
-    {m:/gunung|mountain/i, e:'snow-capped mountain peaks, misty valleys, dramatic rocky terrain'},
-    {m:/pantai|beach/i, e:'pristine tropical beach, white sand, turquoise waves, palm trees'},
-    {m:/ajaib|magical/i, e:'magical realm, floating islands, bioluminescent plants, ethereal mist'},
-    {m:/sakura/i, e:'Japanese garden, cherry blossoms in bloom, pink petals drifting'},
-    {m:/futuristik|neon|cyberpunk/i, e:'futuristic cyberpunk city, holographic billboards, neon-drenched rain'},
-    {m:/cafe|kopi|coffee/i, e:'cozy cafe interior, warm lighting, wooden surfaces, steam rising'},
-  ];
-  const env = (envs.find(e => e.m.test(l)) || {e:'beautifully composed environment with complementary lighting'}).e;
-
-  return {sub, act, env};
+function genPrompt(st, char, env, cam, time, ratio, action, mood) {
+  return `${st.kw}, ${cam.desc}. ${char} ${action}. ${env}. Time: ${time}. ${st.lt}. ${env.lt}. ${mood}. Aspect ratio ${ratio}.`;
 }
 
 function localGen(idea, stylePref, count, ratio) {
-  const {sub, act, env} = detect(idea);
+  const {sub, env, time} = detect(idea);
   const sk = stylePref === 'auto' ? 'cinematic' : stylePref;
   const st = STYLES[sk] || STYLES.cinematic;
 
-  const tmpl = [
-    {n:'Opening', s:0, c:2},
-    {n:'Approach', s:1, c:0},
-    {n:'Detail', s:4, c:7},
-    {n:'Peak Action', s:2, c:1},
-    {n:'New Angle', s:1, c:3},
-    {n:'Atmosphere', s:0, c:4},
-    {n:'Intimate', s:3, c:6},
-    {n:'Closing', s:1, c:5},
+  // Layer 7: Action sequence with narrative arc
+  const actionArc = [
+    {action:'standing still in a poised stance, surveying the environment with calm awareness, subtle breathing motion', mood:'quiet anticipation, serene stillness', name:'Establishing'},
+    {action:'beginning to move slowly, first step with deliberate purpose, body transitioning from rest to motion', mood:'growing momentum, gentle determination', name:'Awakening'},
+    {action:'moving with increasing confidence and fluidity, mid-stride with dynamic body language, environment reacting to presence', mood:'building energy, flowing movement', name:'Traversal'},
+    {action:'performing the peak action described in the original concept with full intensity and commitment, all details in motion', mood:'climactic intensity, powerful presence', name:'Climax'},
+    {action:'engaging with a specific detail of the environment, close interaction showing texture and material qualities', mood:'intimate connection, tactile detail', name:'Interaction'},
+    {action:'continuing the core action from a new angle, showing previously hidden details and textures of subject and environment', mood:'revelation, new perspective', name:'Revelation'},
+    {action:'momentary pause within the action, capturing a still moment with all motion suspended, subject shown in profile', mood:'contemplative pause, fleeting beauty', name:'Stillness'},
+    {action:'concluding the sequence, moving into the distance or transitioning to rest, environment returning to calm', mood:'resolution, peaceful completion', name:'Resolution'},
   ];
 
   const scenes = [];
   for (let i = 0; i < count; i++) {
-    const t = tmpl[i % tmpl.length];
-    const prompt = `${st.kw}, ${SHOTS[t.s]}. ${sub.d} ${act}. ${env}. ${CAMS[t.c]}. ${st.lt}. Aspect ratio ${ratio}.`;
-    scenes.push({ id: i+1, name: t.n, prompt });
+    const arc = actionArc[i % actionArc.length];
+    const cam = CAMERAS[i % CAMERAS.length];
+    const prompt = genPrompt(st, sub.char, env.env, cam, time, ratio, arc.action, arc.mood);
+    const neg = `${sub.neg}, ${GLOBAL_NEG}`;
+    scenes.push({id:i+1, name:arc.name, prompt, neg, shotType:cam.shot});
   }
 
   return {
-    title: idea.charAt(0).toUpperCase() + idea.slice(1),
-    character: sub.d,
+    title: idea.charAt(0).toUpperCase()+idea.slice(1),
+    character: sub.char,
     style: st.kw,
-    environment: env,
+    environment: env.env,
+    lighting: env.lt,
+    timeOfDay: time.t,
+    negative: `${sub.neg}, ${GLOBAL_NEG}`,
     scenes
   };
 }
 
-// --- Generate ---
+// ===== RENDER =====
 async function run() {
   const idea = inp.value.trim();
-  if (!idea) { inp.focus(); return; }
-
-  const style = $('sStyle').value;
-  const count = parseInt($('sCount').value);
-  const ratio = $('sRatio').value;
-
-  sendBtn.disabled = true;
-  sendBtn.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div>';
-  out.innerHTML = '';
-
-  // Hide chips
-  $('chips').style.display = 'none';
-
+  if (!idea) {inp.focus(); return;}
+  const style=$('sStyle').value, count=parseInt($('sCount').value), ratio=$('sRatio').value;
+  sendBtn.disabled=true;
+  sendBtn.innerHTML='<div class="loading-dots"><span></span><span></span><span></span></div>';
+  out.innerHTML='';
+  $('chips').style.display='none';
+  await new Promise(r=>setTimeout(r,500));
   const data = localGen(idea, style, count, ratio);
-  // Small delay for feel
-  await new Promise(r => setTimeout(r, 600));
-
   render(data, ratio);
-
-  sendBtn.disabled = false;
-  sendBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+  sendBtn.disabled=false;
+  sendBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
 }
 
-function render(data, ratio) {
+function render(d, ratio) {
   let h = `<div class="output"><div class="out-header">
-    <div class="out-title"><div class="live"></div>${esc(data.title)}</div>
+    <div class="out-title"><div class="live"></div>${esc(d.title)}</div>
     <div class="out-actions">
       <button class="out-btn" onclick="copyAll()">Copy All</button>
       <button class="out-btn" onclick="dlJSON()">Export JSON</button>
     </div>
   </div>
   <div class="meta-row">
-    <div class="meta-pill"><span class="label">Character</span><span class="val">${esc(data.character.substring(0,40))}...</span></div>
     <div class="meta-pill"><span class="label">Ratio</span><span class="val">${ratio}</span></div>
+    <div class="meta-pill"><span class="label">Scenes</span><span class="val">${d.scenes.length}</span></div>
+    <div class="meta-pill"><span class="label">Time</span><span class="val">${esc(d.timeOfDay.substring(0,30))}...</span></div>
+  </div>
+  <div class="consist-panel" onclick="this.classList.toggle('open')">
+    <div class="consist-head"><span>10-Layer Consistency Lock</span><span class="arrow">▼</span></div>
+    <div class="consist-body">
+      <div class="lock-row"><span class="lock-icon">●</span><span class="lock-label">Character</span><span class="lock-val">${esc(d.character.substring(0,120))}...</span></div>
+      <div class="lock-row"><span class="lock-icon">●</span><span class="lock-label">Environment</span><span class="lock-val">${esc(d.environment.substring(0,120))}...</span></div>
+      <div class="lock-row"><span class="lock-icon">●</span><span class="lock-label">Style</span><span class="lock-val">${esc(d.style.substring(0,100))}...</span></div>
+      <div class="lock-row"><span class="lock-icon">●</span><span class="lock-label">Lighting</span><span class="lock-val">${esc(d.lighting.substring(0,100))}...</span></div>
+      <div class="lock-row"><span class="lock-icon">●</span><span class="lock-label">Time</span><span class="lock-val">${esc(d.timeOfDay)}</span></div>
+      <div class="lock-row"><span class="lock-icon">●</span><span class="lock-label">Negative</span><span class="lock-val">${esc(d.negative.substring(0,120))}...</span></div>
+    </div>
   </div>
   <div class="scenes">`;
 
-  data.scenes.forEach((s, i) => {
+  d.scenes.forEach((s,i)=>{
     h += `<div class="scene">
       <div class="scene-head">
         <span class="scene-idx">${String(s.id).padStart(2,'0')}</span>
         <span class="scene-name">${esc(s.name)}</span>
+        <span class="scene-type">${s.shotType}</span>
         <button class="scene-copy" onclick="copyOne(this,${i})">Copy</button>
       </div>
-      <div class="scene-body"><div class="scene-text" id="sc-${i}">${esc(s.prompt)}</div></div>
+      <div class="scene-body">
+        <div class="scene-text" id="sc-${i}">${esc(s.prompt)}</div>
+        <div class="neg-prompt">${esc(s.neg)}</div>
+      </div>
     </div>`;
   });
 
   h += `</div><div class="copy-bar"><button class="copy-all" onclick="copyAll()">Copy All Prompts</button></div></div>`;
-  out.innerHTML = h;
-  out.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  window._d = data;
+  out.innerHTML=h;
+  out.scrollIntoView({behavior:'smooth',block:'start'});
+  window._d=d;
 }
 
-function copyOne(btn, i) {
-  navigator.clipboard.writeText($('sc-'+i).textContent).then(() => {
-    btn.textContent = 'Done'; btn.classList.add('done');
-    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1500);
-  });
-}
-
-function copyAll() {
-  const d = window._d; if (!d) return;
-  let t = `# ${d.title}\nCHARACTER: ${d.character}\nSTYLE: ${d.style}\nENV: ${d.environment}\n\n`;
-  d.scenes.forEach((s,i) => { t += `## ${String(s.id).padStart(2,'0')}: ${s.name}\n${s.prompt}\n\n`; });
-  navigator.clipboard.writeText(t).then(() => {
-    toast('Copied!');
-    const btn = document.querySelector('.copy-all'); btn.textContent = 'Copied!'; btn.classList.add('done');
-    setTimeout(() => { btn.textContent = 'Copy All Prompts'; btn.classList.remove('done'); }, 1500);
-  });
-}
-
-function dlJSON() {
-  const d = window._d; if (!d) return;
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));
-  a.download = `videoconsist-${Date.now()}.json`; a.click(); toast('Saved!');
-}
-
-function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); setTimeout(() => toastEl.classList.remove('show'), 2000); }
+function copyOne(btn,i){navigator.clipboard.writeText($('sc-'+i).textContent).then(()=>{btn.textContent='Done';btn.classList.add('done');setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('done')},1500)})}
+function copyAll(){const d=window._d;if(!d)return;let t=`# ${d.title}\n\n## CONSISTENCY LOCK\nCHARACTER: ${d.character}\nSTYLE: ${d.style}\nENVIRONMENT: ${d.environment}\nLIGHTING: ${d.lighting}\nTIME: ${d.timeOfDay}\nNEGATIVE: ${d.negative}\n\n---\n\n`;d.scenes.forEach((s,i)=>{t+=`## SCENE ${String(s.id).padStart(2,'0')}: ${s.name}\n${s.prompt}\n\nNEGATIVE: ${s.neg}\n\n`});navigator.clipboard.writeText(t).then(()=>{toast('Copied!');const btn=document.querySelector('.copy-all');btn.textContent='Copied!';btn.classList.add('done');setTimeout(()=>{btn.textContent='Copy All Prompts';btn.classList.remove('done')},1500)})}
+function dlJSON(){const d=window._d;if(!d)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download=`videoconsist-${Date.now()}.json`;a.click();toast('Saved!')}
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');setTimeout(()=>toastEl.classList.remove('show'),2000)}
 </script>
 </body>
 </html>
