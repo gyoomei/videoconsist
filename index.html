@@ -12,45 +12,37 @@
 :root{--bg:#02040a;--bg2:#0a0c14;--bg3:#10131e;--bg4:#181c2a;--surface:#1a1d2e;--surface2:#222640;--border:#2a2e48;--text:#e8eaf0;--text2:#a0a6be;--text3:#6b7194;--accent:#6366f1;--accent2:#818cf8;--green:#22c55e;--red:#ef4444;--yellow:#eab308;--radius:12px;--radius-lg:20px;--shadow:0 4px 24px rgba(0,0,0,0.4)}
 html{font-size:16px}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;position:relative}
-/* Animated BG */
 body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at 20% 20%,rgba(99,102,241,.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(139,92,246,.06) 0%,transparent 50%);pointer-events:none;z-index:0;animation:bgPulse 8s ease-in-out infinite alternate}
 @keyframes bgPulse{0%{opacity:.6}100%{opacity:1}}
 .container{max-width:900px;margin:0 auto;padding:20px;position:relative;z-index:1}
-/* Hero */
-.hero{text-align:center;padding:60px 0 40px;position:relative}
+.hero{text-align:center;padding:60px 0 40px}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.25);border-radius:40px;padding:6px 16px;font-size:.75rem;color:var(--accent2);font-weight:600;letter-spacing:.05em;margin-bottom:20px}
 .hero-badge svg{width:14px;height:14px;fill:var(--accent2)}
 .hero h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:12px;letter-spacing:-.03em;background:linear-gradient(135deg,#fff 0%,#a5b4fc 50%,#6366f1 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .hero p{font-size:1.1rem;color:var(--text2);max-width:500px;margin:0 auto;line-height:1.6}
-/* Input Section */
 .input-section{margin:0 auto 40px;max-width:700px}
 .input-box{position:relative;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:6px;transition:all .3s;box-shadow:var(--shadow)}
 .input-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.15),var(--shadow)}
 .input-main{display:flex;align-items:center;gap:8px}
 .input-main textarea{flex:1;background:transparent;border:none;color:var(--text);font-size:1rem;font-family:inherit;padding:16px 4px 16px 16px;resize:none;outline:none;min-height:56px;max-height:160px;line-height:1.5}
 .input-main textarea::placeholder{color:var(--text3)}
-.gen-btn{background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;border:none;border-radius:14px;padding:14px 28px;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap;font-family:inherit;position:relative;overflow:hidden;flex-shrink:0}
+.gen-btn{background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;border:none;border-radius:14px;padding:14px 28px;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap;font-family:inherit;flex-shrink:0}
 .gen-btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(99,102,241,.4)}
 .gen-btn:active{transform:translateY(0)}
 .gen-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.gen-btn .spinner{display:none;width:20px;height:20px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite}
-.gen-btn.loading .btn-text{display:none}
-.gen-btn.loading .spinner{display:block}
-@keyframes spin{to{transform:rotate(360deg)}}
+.gen-btn.loading{pointer-events:none;opacity:.7}
 .input-meta{display:flex;justify-content:space-between;align-items:center;padding:8px 16px 12px;font-size:.75rem;color:var(--text3)}
 .input-meta kbd{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.7rem;font-family:inherit}
 .examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:center}
 .ex-chip{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:.8rem;color:var(--text2);cursor:pointer;transition:all .2s;font-family:inherit}
 .ex-chip:hover{border-color:var(--accent);color:var(--accent2);background:rgba(99,102,241,.08)}
-/* Settings Compact */
 .settings-row{display:flex;gap:10px;margin:0 auto 30px;max-width:700px;flex-wrap:wrap;justify-content:center}
-.setting-pill{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 14px;cursor:pointer;transition:all .2s;user-select:none}
+.setting-pill{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 14px;cursor:pointer;transition:all .2s}
 .setting-pill:hover{border-color:var(--accent)}
-.setting-pill select,.setting-pill button{background:transparent;border:none;color:var(--text2);font-size:.8rem;font-family:inherit;cursor:pointer;outline:none;appearance:none;-webkit-appearance:none;padding-right:14px}
+.setting-pill select{background:transparent;border:none;color:var(--text2);font-size:.8rem;font-family:inherit;cursor:pointer;outline:none;appearance:none;-webkit-appearance:none;padding-right:14px}
 .setting-pill select option{background:var(--bg3);color:var(--text)}
 .setting-label{font-size:.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
 .setting-pill::after{content:'▾';position:absolute;right:10px;bottom:8px;color:var(--text3);font-size:.6rem;pointer-events:none}
-/* Output */
 .output-section{margin-top:10px;animation:fadeUp .5s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 .output-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px}
@@ -60,48 +52,42 @@ body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;backg
 .output-actions{display:flex;gap:8px}
 .output-actions button{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 12px;color:var(--text2);font-size:.75rem;font-family:inherit;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:4px}
 .output-actions button:hover{border-color:var(--accent);color:var(--accent2)}
-/* Style Info */
 .style-info{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:16px;font-size:.8rem}
 .style-info .tag{display:flex;align-items:center;gap:4px}
 .style-info .tag-label{color:var(--text3)}
 .style-info .tag-value{color:var(--accent2);font-weight:600}
 .style-info .tag-icon{font-size:1rem}
-/* Scene Cards */
 .scenes-grid{display:flex;flex-direction:column;gap:14px}
 .scene-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .3s}
 .scene-card:hover{border-color:rgba(99,102,241,.3);box-shadow:0 4px 20px rgba(0,0,0,.3)}
 .scene-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(99,102,241,.04);border-bottom:1px solid var(--border)}
 .scene-num{font-size:.7rem;font-weight:700;color:var(--accent2);background:rgba(99,102,241,.15);padding:3px 10px;border-radius:20px;letter-spacing:.05em}
-.scene-title{font-size:.85rem;font-weight:600;color:var(--text)}
+.scene-title{font-size:.85rem;font-weight:600;color:var(--text);flex:1;margin:0 12px}
 .scene-copy{background:transparent;border:1px solid var(--border);border-radius:6px;padding:4px 10px;color:var(--text3);font-size:.7rem;cursor:pointer;transition:all .2s;font-family:inherit}
 .scene-copy:hover{border-color:var(--accent);color:var(--accent2)}
 .scene-copy.copied{border-color:var(--green);color:var(--green)}
 .scene-body{padding:16px}
-.scene-prompt{font-size:.85rem;color:var(--text);line-height:1.7;background:var(--bg);border-radius:8px;padding:14px;border:1px solid var(--border);font-family:'SF Mono','Fira Code',monospace;white-space:pre-wrap;word-break:break-word;position:relative}
-.scene-prompt .char-tag{color:var(--accent2);font-weight:600}
-.scene-prompt .style-tag{color:#a78bfa}
-.scene-prompt .cam-tag{color:#34d399}
-.scene-prompt .env-tag{color:#fbbf24}
-.scene-prompt .action-tag{color:#f87171}
-/* Copy All */
+.scene-prompt{font-size:.85rem;color:var(--text);line-height:1.7;background:var(--bg);border-radius:8px;padding:14px;border:1px solid var(--border);font-family:'SF Mono','Fira Code',monospace;white-space:pre-wrap;word-break:break-word}
 .copy-all-bar{position:sticky;bottom:20px;z-index:10;margin-top:24px}
 .copy-all-btn{width:100%;background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;border:none;border-radius:14px;padding:16px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;box-shadow:0 8px 32px rgba(99,102,241,.3);display:flex;align-items:center;justify-content:center;gap:8px}
 .copy-all-btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(99,102,241,.4)}
 .copy-all-btn.copied{background:linear-gradient(135deg,var(--green),#16a34a)}
-/* Toast */
 .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 20px;font-size:.85rem;color:var(--text);opacity:0;transition:all .3s;z-index:100;pointer-events:none;box-shadow:var(--shadow)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-/* Footer */
+.api-toggle{display:flex;align-items:center;gap:8px;margin:0 auto 20px;max-width:700px;justify-content:center;font-size:.8rem;color:var(--text3)}
+.api-toggle label{cursor:pointer;display:flex;align-items:center;gap:6px}
+.api-toggle input[type=checkbox]{accent-color:var(--accent)}
+.api-toggle .status{font-size:.7rem;padding:2px 8px;border-radius:10px}
+.api-toggle .status.online{background:rgba(34,197,94,.15);color:var(--green)}
+.api-toggle .status.offline{background:rgba(239,68,68,.15);color:var(--red)}
 .footer{text-align:center;padding:40px 0 30px;font-size:.75rem;color:var(--text3)}
 .footer a{color:var(--accent2);text-decoration:none}
-/* Responsive */
 @media(max-width:600px){
 .container{padding:12px}
 .hero{padding:40px 0 24px}
 .hero h1{font-size:1.8rem}
 .input-main textarea{font-size:.9rem;padding:12px 4px 12px 12px}
 .gen-btn{padding:12px 20px;font-size:.85rem}
-.scenes-grid{gap:10px}
 .scene-prompt{font-size:.8rem;padding:10px}
 .style-info{gap:10px;padding:10px 14px}
 .output-header{flex-direction:column;align-items:flex-start}
@@ -109,26 +95,22 @@ body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;backg
 </style>
 </head>
 <body>
-
 <div class="container">
-  <!-- Hero -->
   <div class="hero">
     <div class="hero-badge">
       <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-      VIDEOCONSIST v1.0
+      VIDEOCONSIST v2.0
     </div>
     <h1>Ketik Ide,<br>Dapat Video Konsisten</h1>
-    <p>Satu kalimat sederhana → AI generate prompt video multi-scene yang konsisten. Tanpa ribet.</p>
+    <p>Satu kalimat → prompt video multi-scene yang konsisten. Tanpa ribet, tanpa API key.</p>
   </div>
 
-  <!-- Input -->
   <div class="input-section">
     <div class="input-box">
       <div class="input-main">
         <textarea id="userInput" placeholder="Contoh: kucing berjalan di atas air..." rows="1"></textarea>
         <button class="gen-btn" id="genBtn" onclick="generate()">
           <span class="btn-text">Generate ✦</span>
-          <div class="spinner"></div>
         </button>
       </div>
       <div class="input-meta">
@@ -136,8 +118,6 @@ body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;backg
         <span><kbd>Enter</kbd> untuk generate</span>
       </div>
     </div>
-
-    <!-- Example Chips -->
     <div class="examples">
       <button class="ex-chip" onclick="fillExample(this)">🐱 kucing berjalan di air</button>
       <button class="ex-chip" onclick="fillExample(this)">🌌 astronot di hutan ajaib</button>
@@ -148,7 +128,14 @@ body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;backg
     </div>
   </div>
 
-  <!-- Compact Settings -->
+  <div class="api-toggle">
+    <label>
+      <input type="checkbox" id="aiToggle" checked>
+      ✨ AI Enhancement
+    </label>
+    <span class="status" id="apiStatus">checking...</span>
+  </div>
+
   <div class="settings-row">
     <div class="setting-pill">
       <span class="setting-label">🎨 Gaya</span>
@@ -160,7 +147,6 @@ body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;backg
         <option value="3d">3D Render</option>
         <option value="watercolor">Watercolor</option>
         <option value="pixel">Pixel Art</option>
-        <option value="comic">Comic Book</option>
       </select>
     </div>
     <div class="setting-pill">
@@ -169,7 +155,6 @@ body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;backg
         <option value="4">4 Scene</option>
         <option value="6" selected>6 Scene</option>
         <option value="8">8 Scene</option>
-        <option value="12">12 Scene (Film)</option>
       </select>
     </div>
     <div class="setting-pill">
@@ -182,7 +167,6 @@ body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;backg
     </div>
   </div>
 
-  <!-- Output -->
   <div id="output" class="output-section" style="display:none"></div>
 </div>
 
@@ -191,64 +175,262 @@ body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;backg
 <script>
 const API = 'https://text.pollinations.ai/openai';
 const MODEL = 'openai-fast';
-const SYSTEM_PROMPT = `You are a professional AI video prompt engineer specializing in CONSISTENT multi-scene video generation.
+let apiOnline = false;
 
-Your job: Given a simple user idea (in any language), generate a series of video prompts that are PERFECTLY CONSISTENT across all scenes.
+// Check API status on load
+async function checkAPI() {
+  const el = document.getElementById('apiStatus');
+  try {
+    const ctrl = new AbortController();
+    setTimeout(() => ctrl.abort(), 8000);
+    const res = await fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: ctrl.signal,
+      body: JSON.stringify({ model: MODEL, messages: [{ role: 'user', content: 'hi' }], max_tokens: 5 })
+    });
+    if (res.ok) {
+      apiOnline = true;
+      el.className = 'status online';
+      el.textContent = '✨ AI Ready';
+    } else {
+      apiOnline = false;
+      el.className = 'status offline';
+      el.textContent = '⚠️ Rate Limited';
+    }
+  } catch {
+    apiOnline = false;
+    el.className = 'status offline';
+    el.textContent = '❌ Offline';
+  }
+}
+checkAPI();
 
-CRITICAL RULES FOR CONSISTENCY:
-1. CHARACTER LOCK: Describe the main subject ONCE in extreme detail. Use EXACT SAME description in every scene. Never change: species, color, size, markings, clothing, features.
-2. STYLE ANCHOR: Pick ONE visual style and use it identically in every scene. Never switch styles mid-video.
-3. CAMERA LANGUAGE: Use professional cinematography terms. Be specific about movement, angle, lens.
-4. ENVIRONMENT CONTINUITY: Keep the world consistent. Same lighting mood, same weather, same time of day unless explicitly a transition.
-5. ACTION VARIATION: Only the ACTION changes between scenes. Everything else stays locked.
+const SYSTEM_PROMPT = `You are a professional AI video prompt engineer. Given a simple user idea, generate consistent multi-scene video prompts.
+
+RULES:
+1. CHARACTER LOCK: Describe the main subject in extreme detail. Use EXACT SAME description in every scene.
+2. STYLE ANCHOR: Pick ONE visual style and use it identically in every scene.
+3. CAMERA: Use professional cinematography terms.
+4. ENVIRONMENT: Keep the world consistent across scenes.
+5. ACTION VARIATION: Only the ACTION changes between scenes.
 
 OUTPUT FORMAT (strict JSON):
 {
-  "title": "short evocative title",
-  "character": "detailed character description in English (50-80 words)",
-  "style": "style description with specific visual keywords",
+  "title": "short title",
+  "character": "detailed character description (50-80 words)",
+  "style": "style with visual keywords",
   "camera": "default camera setup",
-  "environment": "default environment description",
+  "environment": "default environment",
   "scenes": [
     {
       "id": 1,
       "name": "scene name (2-4 words)",
-      "prompt": "FULL prompt combining character+style+camera+action+environment. Must be a complete, copy-paste-ready prompt for AI video generators like Kling, Veo, Sora. 80-150 words. Written in English."
+      "prompt": "FULL prompt: style + character + camera + action + environment + lighting. 80-150 words. Production-ready for Kling/Veo/Sora."
     }
   ]
 }
 
-PROMPT STRUCTURE (each scene prompt must follow this order):
-[Style keywords] + [Character description] + [Camera movement] + [Action] + [Environment] + [Lighting/Mood]
+Generate EXACTLY the requested number of scenes. Each prompt 80-150 words. Respond ONLY with valid JSON.`;
 
-EXAMPLE for "kucing berjalan di atas air":
-- Character: "A fluffy orange tabby cat with bright green eyes, short soft fur with darker stripes on the forehead, small pink nose, white chest patch, medium build"
-- Style: "cinematic, 4K, shallow depth of field, warm golden color grading, film grain"
-- Each scene: same character + same style + different camera angle + different walking pose + same reflective water surface
+// ========== LOCAL TEMPLATE ENGINE (NO API NEEDED) ==========
 
-Generate EXACTLY the requested number of scenes. Each prompt must be 80-150 words, production-ready, and immediately usable.
-Respond ONLY with valid JSON. No markdown, no explanation.`;
+const STYLES = {
+  auto: null,
+  cinematic: { name: 'Cinematic', keywords: 'cinematic, 4K, shallow depth of field, film grain, anamorphic lens flare, color grading', lighting: 'dramatic volumetric lighting, golden hour warmth' },
+  anime: { name: 'Anime', keywords: 'anime style, cel-shaded, vibrant colors, Studio Ghibli inspired, detailed backgrounds', lighting: 'soft ambient glow, anime-style light rays' },
+  realistic: { name: 'Realistic', keywords: 'photorealistic, ultra-detailed, 8K resolution, RAW photo quality, natural textures', lighting: 'natural lighting, soft shadows, real-world illumination' },
+  '3d': { name: '3D Render', keywords: '3D render, Pixar style, subsurface scattering, ambient occlusion, soft shadows', lighting: 'studio three-point lighting, soft diffused' },
+  watercolor: { name: 'Watercolor', keywords: 'watercolor painting style, soft edges, paper texture, bleeding colors, artistic', lighting: 'soft watercolor wash, translucent layers' },
+  pixel: { name: 'Pixel Art', keywords: 'pixel art, 16-bit retro style, limited palette, crisp pixels, nostalgic', lighting: 'retro CRT glow, pixel-perfect shadows' }
+};
 
-// DOM
+const CAMERAS = [
+  'slow dolly forward, eye-level angle, 35mm lens',
+  'smooth tracking shot from left to right, medium shot, 50mm lens',
+  'static wide shot, slight low angle, 24mm lens',
+  'orbiting shot 180 degrees around subject, medium close-up, 85mm lens',
+  'crane shot descending from above, bird\'s eye to eye-level, 35mm lens',
+  'handheld following shot, over-the-shoulder, 40mm lens',
+  'slow zoom in from wide to close-up, eye-level, 50mm lens',
+  'steadicam floating alongside subject, profile view, 35mm lens'
+];
+
+const SHOTS = ['extreme wide shot', 'wide shot', 'medium shot', 'medium close-up', 'close-up', 'extreme close-up'];
+
+function detectLanguage(text) {
+  const idWords = ['di','yang','dan','ini','itu','dengan','untuk','dari','ke','pada','adalah','akan','oleh','juga','sudah','bisa','tidak','ada','seperti','lebih','sangat','atau','tetapi','karena','jika','maka','serta','hanya','baru','lagi','sedang','lagi','masih','telah','mereka','dia','kami','kita','aku','kamu','mereka'];
+  const words = text.toLowerCase().split(/\s+/);
+  const idCount = words.filter(w => idWords.includes(w)).length;
+  return idCount > words.length * 0.2 ? 'id' : 'en';
+}
+
+function detectSubject(idea) {
+  const lower = idea.toLowerCase();
+  // Common patterns
+  const patterns = [
+    { match: /kucing|cat/i, subject: 'cat', detail: 'A domestic cat with soft fluffy fur, bright expressive eyes, small pink nose, whiskers, and a long graceful tail' },
+    { match: /anjing|dog/i, subject: 'dog', detail: 'A loyal dog with glossy coat, warm brown eyes, floppy ears, wagging tail, and a friendly expression' },
+    { match: /astronot|astronaut/i, subject: 'astronaut', detail: 'An astronaut in a white spacesuit with reflective gold visor, mission patches, oxygen tubes, and boots' },
+    { match: /naga|dragon/i, subject: 'dragon', detail: 'A majestic dragon with iridescent scales, powerful wings, glowing eyes, sharp horns, and smoke curling from nostrils' },
+    { match: /gadis|girl|wanita|woman/i, subject: 'girl', detail: 'A young woman with flowing hair, expressive eyes, graceful posture, wearing elegant contemporary clothing' },
+    { match: /pria|boy|man|laki/i, subject: 'man', detail: 'A young man with tousled hair, sharp jawline, confident expression, wearing modern casual clothing' },
+    { match: /mobil|car/i, subject: 'car', detail: 'A sleek modern car with glossy paint, chrome details, LED headlights, spinning wheels, and reflective surface' },
+    { match: /robot/i, subject: 'robot', detail: 'A humanoid robot with metallic body, glowing LED joints, articulated limbs, expressive optical sensors, and sleek design' },
+    { match: /bunga|flower/i, subject: 'flower', detail: 'A beautiful flower with delicate petals, vivid colors, dewdrops on surface, green stem, and soft texture' },
+    { match: /ikan|fish/i, subject: 'fish', detail: 'A colorful tropical fish with shimmering scales, flowing fins, bright patterns, and smooth swimming motion' },
+    { match: /burung|bird/i, subject: 'bird', detail: 'A graceful bird with colorful feathers, spread wings, delicate beak, and bright intelligent eyes' },
+    { match: /kupu|butterfly/i, subject: 'butterfly', detail: 'A butterfly with intricate wing patterns, translucent wings, delicate antennae, and graceful fluttering flight' },
+    { match: /awan|cloud/i, subject: 'cloud', detail: 'A fluffy cumulus cloud with soft cotton-like texture, white and gray tones, floating majestically' },
+    { match: /api|fire/i, subject: 'fire', detail: 'Dancing flames with orange, red, and blue core, glowing embers, heat distortion, and smoke wisps' },
+    { match: /air|water/i, subject: 'water', detail: 'Crystal clear water with caustic light patterns, gentle ripples, reflective surface, and transparent depth' }
+  ];
+
+  for (const p of patterns) {
+    if (p.match.test(lower)) return p;
+  }
+
+  // Fallback: extract the main noun
+  return { subject: 'subject', detail: 'The main subject with distinctive features, clear form, and detailed texture' };
+}
+
+function detectAction(idea) {
+  const lower = idea.toLowerCase();
+  const actions = [
+    { match: /berjalan|walking|berjalan/i, action: 'walking gracefully with steady rhythm, each step deliberate and fluid' },
+    { match: /terbang|flying|terbang/i, action: 'soaring through the air with wings spread wide, gliding effortlessly' },
+    { match: /menari|dancing|menari/i, action: 'dancing with elegant movements, spinning and flowing rhythmically' },
+    { match: /berlari|running/i, action: 'running swiftly with dynamic motion, hair and clothes flowing in the wind' },
+    { match: /berenang|swimming/i, action: 'swimming through water with smooth strokes, bubbles trailing behind' },
+    { match: /melompat|jumping/i, action: 'jumping high into the air with explosive energy, suspended at the peak' },
+    { match: /dituang|pouring|tuang/i, action: 'being poured in slow motion, liquid cascading in a beautiful stream' },
+    { match: /makan|eating/i, action: 'eating with satisfying bites, savoring each mouthful' },
+    { match: /tidur|sleeping/i, action: 'sleeping peacefully, gentle breathing rhythm, relaxed posture' },
+    { match: /berbicara|talking|bicara/i, action: 'speaking expressively with animated gestures and facial expressions' },
+    { match: /menulis|writing/i, action: 'writing carefully, hand moving across the surface with focused precision' },
+    { match: /membaca|reading/i, action: 'reading intently, eyes scanning pages, turning pages gently' },
+    { match: /menangis|crying/i, action: 'crying with tears streaming down, emotional expression, trembling lip' },
+    { match: /tertawa|laughing/i, action: 'laughing joyfully, head tilted back, genuine happiness radiating' },
+    { match: /menatap|staring|looking|memandang/i, action: 'gazing intently with focused eyes, contemplative expression' },
+    { match: /hujan|rain/i, action: 'rain falling steadily, droplets splashing on surfaces, wet glistening environment' }
+  ];
+
+  for (const a of actions) {
+    if (a.match.test(lower)) return a.action;
+  }
+  return 'performing the main action described, with natural fluid motion';
+}
+
+function detectEnvironment(idea) {
+  const lower = idea.toLowerCase();
+  const envs = [
+    { match: /air|water|laut|ocean|sungai|river|danau|lake/i, env: 'a vast body of crystal-clear water with gentle ripples reflecting the sky, wet glistening surfaces' },
+    { match: /hutan|forest/i, env: 'a lush forest with towering ancient trees, dappled sunlight through canopy, moss-covered ground, and misty atmosphere' },
+    { match: /kota|city/i, env: 'a modern cityscape with towering skyscrapers, neon lights reflecting on wet streets, and bustling urban energy' },
+    { match: /ruang angkasa|space/i, env: 'deep space with countless stars, nebula clouds, and the vast cosmic void stretching infinitely' },
+    { match: /gunung|mountain/i, env: 'a majestic mountain range with snow-capped peaks, misty valleys, and dramatic rocky terrain' },
+    { match: /pantai|beach/i, env: 'a pristine tropical beach with white sand, turquoise waves, palm trees swaying in the breeze' },
+    { match: /gurun|desert/i, env: 'an endless desert with golden sand dunes, heat shimmer, and a blazing sun on the horizon' },
+    { match: /salju|snow/i, env: 'a winter wonderland with pristine white snow, frost-covered trees, and cold misty breath in the air' },
+    { match: /cafe|kafe|kedai/i, env: 'a cozy café interior with warm ambient lighting, wooden furniture, steam rising from cups, and soft background atmosphere' },
+    { match: /futuristik|futuristic|cyberpunk/i, env: 'a futuristic cyberpunk city with holographic billboards, flying vehicles, neon-drenched streets, and rain falling through artificial light' },
+    { match: /ajaib|magical|magic/i, env: 'a magical realm with floating islands, bioluminescent plants, sparkling particles in the air, and ethereal mist' },
+    { match: /sakura|cherry/i, env: 'a serene Japanese garden with cherry blossom trees in full bloom, pink petals drifting in the gentle breeze, and a stone path' }
+  ];
+
+  for (const e of envs) {
+    if (e.match.test(lower)) return e.env;
+  }
+  return 'a beautifully composed environment with complementary lighting and atmospheric depth';
+}
+
+function detectStyle(idea) {
+  const lower = idea.toLowerCase();
+  if (/anime|kartun|cartoon/i.test(lower)) return 'anime';
+  if (/realistis|realistic|foto|photo/i.test(lower)) return 'realistic';
+  if (/3d|pixar|render/i.test(lower)) return '3d';
+  if (/pixel|retro|8bit|16bit/i.test(lower)) return 'pixel';
+  if (/cat|painting|lukis/i.test(lower)) return 'watercolor';
+  return 'cinematic';
+}
+
+function generateLocal(idea, stylePref, sceneCount, ratio) {
+  const lang = detectLanguage(idea);
+  const subject = detectSubject(idea);
+  const action = detectAction(idea);
+  const environment = detectEnvironment(idea);
+  const styleKey = stylePref === 'auto' ? detectStyle(idea) : stylePref;
+  const style = STYLES[styleKey] || STYLES.cinematic;
+
+  // Build consistent character description
+  const character = subject.detail;
+
+  // Scene variations - different camera angles and moments
+  const sceneTemplates = [
+    { name: lang === 'id' ? 'Pembuka' : 'Opening', shot: 0, camIdx: 2, desc: lang === 'id' ? 'Tampilan lebar memperkenalkan dunia' : 'Wide establishing shot introducing the world' },
+    { name: lang === 'id' ? 'Pendekatan' : 'Approach', shot: 1, camIdx: 0, desc: lang === 'id' ? 'Subjek mulai bergerak' : 'Subject begins to move' },
+    { name: lang === 'id' ? 'Detail' : 'Detail', shot: 4, camIdx: 7, desc: lang === 'id' ? 'Close-up detail subjek' : 'Close-up showing intricate details' },
+    { name: lang === 'id' ? 'Aksi Utama' : 'Main Action', shot: 2, camIdx: 1, desc: lang === 'id' ? 'Momen puncak aksi' : 'Peak action moment' },
+    { name: lang === 'id' ? 'Perspektif' : 'Perspective', shot: 1, camIdx: 3, desc: lang === 'id' ? 'Sudut berbeda, aksi berbeda' : 'Different angle, different action' },
+    { name: lang === 'id' ? 'Atmosfer' : 'Atmosphere', shot: 0, camIdx: 4, desc: lang === 'id' ? 'Tampilan sinematik penuh mood' : 'Full cinematic mood shot' },
+    { name: lang === 'id' ? 'Intim' : 'Intimate', shot: 3, camIdx: 6, desc: lang === 'id' ? 'Momen emosional dekat' : 'Emotional close moment' },
+    { name: lang === 'id' ? 'Penutup' : 'Closing', shot: 1, camIdx: 5, desc: lang === 'id' ? 'Tampilan akhir yang memorable' : 'Memorable final shot' }
+  ];
+
+  const scenes = [];
+  for (let i = 0; i < sceneCount; i++) {
+    const tmpl = sceneTemplates[i % sceneTemplates.length];
+    const shot = SHOTS[tmpl.shot];
+    const cam = CAMERAS[tmpl.camIdx];
+
+    // Vary action slightly per scene
+    const actionVariations = [
+      action,
+      action.replace(/walking|berjalan/, 'pausing mid-step, looking around'),
+      action.replace(/walking|berjalan/, 'stepping forward cautiously'),
+      action.replace(/walking|berjalan/, 'turning gracefully'),
+      action.replace(/walking|berjalan/, 'accelerating with purpose'),
+      action.replace(/walking|berjalan/, 'coming to a gentle stop'),
+      action.replace(/walking|berjalan/, 'resuming with renewed energy'),
+      action.replace(/walking|berjalan/, 'moving through with determination')
+    ];
+    const sceneAction = actionVariations[i % actionVariations.length];
+
+    const prompt = `${style.keywords}, ${shot}. ${character} ${sceneAction}. ${environment}. ${cam}. ${style.lighting}. Aspect ratio ${ratio}.`;
+
+    scenes.push({
+      id: i + 1,
+      name: tmpl.name,
+      prompt: prompt
+    });
+  }
+
+  return {
+    title: idea.charAt(0).toUpperCase() + idea.slice(1),
+    character: character,
+    style: style.keywords,
+    camera: CAMERAS[0],
+    environment: environment,
+    scenes: scenes
+  };
+}
+
+// ========== MAIN GENERATE ==========
+
 const input = document.getElementById('userInput');
 const genBtn = document.getElementById('genBtn');
 const output = document.getElementById('output');
 const charCount = document.getElementById('charCount');
-const toast = document.getElementById('toast');
+const toastEl = document.getElementById('toast');
 
-// Auto-resize textarea
 input.addEventListener('input', () => {
   input.style.height = 'auto';
   input.style.height = Math.min(input.scrollHeight, 160) + 'px';
   charCount.textContent = input.value.length + ' / 500';
 });
 
-// Enter to generate
 input.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault();
-    generate();
-  }
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); generate(); }
 });
 
 function fillExample(el) {
@@ -264,83 +446,91 @@ async function generate() {
   const idea = input.value.trim();
   if (!idea) { input.focus(); return; }
 
+  const useAI = document.getElementById('aiToggle').checked && apiOnline;
   const style = document.getElementById('styleSelect').value;
-  const scenes = parseInt(document.getElementById('sceneCount').value);
+  const sceneCount = parseInt(document.getElementById('sceneCount').value);
   const ratio = document.getElementById('ratioSelect').value;
 
   genBtn.classList.add('loading');
   genBtn.disabled = true;
+  genBtn.innerHTML = '⏳ Generating...';
   output.style.display = 'none';
 
-  const userPrompt = `IDEA: "${idea}"
-STYLE PREFERENCE: ${style === 'auto' ? 'auto-detect best style for this idea' : style}
-NUMBER OF SCENES: ${scenes}
-ASPECT RATIO: ${ratio}
+  let data;
 
-Generate ${scenes} consistent video prompts for this idea. Make the prompts cinematic, detailed, and production-ready for AI video generators (Kling, Veo 3, Sora 2, Seedance).`;
-
-  try {
-    const res = await fetch(API, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: MODEL,
-        messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
-          { role: 'user', content: userPrompt }
-        ],
-        temperature: 0.7,
-        max_tokens: 4000,
-        seed: Math.floor(Math.random() * 100000)
-      })
-    });
-
-    const data = await res.json();
-    let content = data.choices?.[0]?.message?.content || '';
-
-    // Clean JSON from markdown fences
-    content = content.replace(/```json\s*/g, '').replace(/```\s*/g, '').trim();
-
-    let parsed;
+  if (useAI) {
+    // Try AI first
     try {
-      parsed = JSON.parse(content);
-    } catch {
-      // Try extracting JSON from response
-      const match = content.match(/\{[\s\S]*\}/);
-      if (match) parsed = JSON.parse(match[0]);
-      else throw new Error('Invalid AI response');
+      const ctrl = new AbortController();
+      setTimeout(() => ctrl.abort(), 30000);
+
+      const res = await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: ctrl.signal,
+        body: JSON.stringify({
+          model: MODEL,
+          messages: [
+            { role: 'system', content: SYSTEM_PROMPT },
+            { role: 'user', content: `IDEA: "${idea}"\nSTYLE: ${style === 'auto' ? 'auto-detect' : style}\nSCENES: ${sceneCount}\nRATIO: ${ratio}\n\nGenerate ${sceneCount} consistent video prompts.` }
+          ],
+          temperature: 0.7,
+          max_tokens: 4000,
+          seed: Math.floor(Math.random() * 100000)
+        })
+      });
+
+      const json = await res.json();
+      let content = json.choices?.[0]?.message?.content || '';
+      content = content.replace(/```json\s*/g, '').replace(/```\s*/g, '').trim();
+
+      try {
+        data = JSON.parse(content);
+      } catch {
+        const match = content.match(/\{[\s\S]*\}/);
+        if (match) data = JSON.parse(match[0]);
+        else throw new Error('Invalid JSON');
+      }
+
+      // Ensure correct scene count
+      if (!data.scenes || data.scenes.length < sceneCount) {
+        throw new Error('Not enough scenes');
+      }
+      data.scenes = data.scenes.slice(0, sceneCount);
+
+    } catch (err) {
+      console.warn('AI failed, falling back to local:', err);
+      data = generateLocal(idea, style, sceneCount, ratio);
+      showToast('⚠️ AI rate-limited, menggunakan template lokal');
     }
-
-    renderOutput(parsed, idea, ratio);
-
-  } catch (err) {
-    showToast('❌ Error: ' + err.message + '. Coba lagi.');
-  } finally {
-    genBtn.classList.remove('loading');
-    genBtn.disabled = false;
+  } else {
+    // Local template engine
+    data = generateLocal(idea, style, sceneCount, ratio);
   }
+
+  renderOutput(data, idea, ratio, useAI);
+
+  genBtn.classList.remove('loading');
+  genBtn.disabled = false;
+  genBtn.innerHTML = '<span class="btn-text">Generate ✦</span>';
 }
 
-function renderOutput(data, idea, ratio) {
-  const icons = { cinematic: '🎬', anime: '🎨', realistic: '📸', '3d': '🧊', watercolor: '🖌️', pixel: '👾', comic: '💥' };
-  const styleKey = (data.style || '').toLowerCase();
-  const icon = Object.keys(icons).find(k => styleKey.includes(k));
-  const styleIcon = icon ? icons[icon] : '🎬';
+function renderOutput(data, idea, ratio, usedAI) {
+  const source = usedAI ? '✨ AI Enhanced' : '📐 Template';
 
   let html = `
     <div class="output-header">
       <h2><span class="dot"></span> ${escHtml(data.title || idea)}</h2>
       <div class="output-actions">
+        <span style="font-size:.7rem;color:var(--text3);align-self:center">${source}</span>
         <button onclick="copyAll()">📋 Copy All</button>
-        <button onclick="downloadJSON()">💾 Save JSON</button>
+        <button onclick="downloadJSON()">💾 JSON</button>
       </div>
     </div>
     <div class="style-info">
       <div class="tag"><span class="tag-icon">👤</span><span class="tag-label">Karakter:</span><span class="tag-value">${escHtml(data.character || '-')}</span></div>
-      <div class="tag"><span class="tag-icon">${styleIcon}</span><span class="tag-label">Gaya:</span><span class="tag-value">${escHtml(data.style || '-')}</span></div>
-      <div class="tag"><span class="tag-icon">📷</span><span class="tag-label">Kamera:</span><span class="tag-value">${escHtml(data.camera || '-')}</span></div>
+      <div class="tag"><span class="tag-icon">🎨</span><span class="tag-label">Gaya:</span><span class="tag-value">${escHtml(data.style || '-')}</span></div>
       <div class="tag"><span class="tag-icon">🌍</span><span class="tag-label">Lingkungan:</span><span class="tag-value">${escHtml(data.environment || '-')}</span></div>
-      <div class="tag"><span class="tag-icon">📐</span><span class="tag-label">Ratio:</span><span class="tag-value">${ratio}</span></div>
     </div>
     <div class="scenes-grid">
   `;
@@ -367,7 +557,6 @@ function renderOutput(data, idea, ratio) {
   output.style.display = 'block';
   output.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-  // Store for copy/download
   window._videoData = data;
 }
 
@@ -378,9 +567,9 @@ function escHtml(s) {
 function copyScene(btn, idx) {
   const el = document.getElementById('scene-' + idx);
   navigator.clipboard.writeText(el.textContent).then(() => {
-    btn.textContent = '✅ Copied!';
+    btn.textContent = '✅';
     btn.classList.add('copied');
-    setTimeout(() => { btn.textContent = '📋 Copy'; btn.classList.remove('copied'); }, 2000);
+    setTimeout(() => { btn.textContent = '📋 Copy'; btn.classList.remove('copied'); }, 1500);
   });
 }
 
@@ -388,13 +577,9 @@ function copyAll() {
   const data = window._videoData;
   if (!data) return;
   let text = `# ${data.title}\n\n`;
-  text += `CHARACTER: ${data.character}\n`;
-  text += `STYLE: ${data.style}\n`;
-  text += `CAMERA: ${data.camera}\n`;
-  text += `ENVIRONMENT: ${data.environment}\n\n`;
-  text += '---\n\n';
+  text += `CHARACTER: ${data.character}\nSTYLE: ${data.style}\nENVIRONMENT: ${data.environment}\n\n---\n\n`;
   (data.scenes || []).forEach((s, i) => {
-    text += `## SCENE ${String(s.id || i+1).padStart(2,'0')}: ${s.name}\n\n${s.prompt}\n\n`;
+    text += `## SCENE ${String(s.id || i+1).padStart(2,'0')}: ${s.name}\n${s.prompt}\n\n`;
   });
   navigator.clipboard.writeText(text).then(() => {
     showToast('✅ Semua prompt tersalin!');
@@ -413,13 +598,13 @@ function downloadJSON() {
   a.href = URL.createObjectURL(blob);
   a.download = `videoconsist-${Date.now()}.json`;
   a.click();
-  showToast('💾 File JSON tersimpan!');
+  showToast('💾 JSON tersimpan!');
 }
 
 function showToast(msg) {
-  toast.textContent = msg;
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 2500);
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  setTimeout(() => toastEl.classList.remove('show'), 2500);
 }
 </script>
 </body>
