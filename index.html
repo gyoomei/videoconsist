@@ -3,609 +3,385 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>VideoConsist — One Prompt, Perfect Video</title>
-<meta name="description" content="Type one sentence. Get consistent multi-scene video prompts. Zero complexity.">
+<title>VideoConsist</title>
+<meta name="description" content="One sentence. Consistent multi-scene video prompts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#02040a;--bg2:#0a0c14;--bg3:#10131e;--bg4:#181c2a;--surface:#1a1d2e;--surface2:#222640;--border:#2a2e48;--text:#e8eaf0;--text2:#a0a6be;--text3:#6b7194;--accent:#6366f1;--accent2:#818cf8;--green:#22c55e;--red:#ef4444;--yellow:#eab308;--radius:12px;--radius-lg:20px;--shadow:0 4px 24px rgba(0,0,0,0.4)}
-html{font-size:16px}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;position:relative}
-body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at 20% 20%,rgba(99,102,241,.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(139,92,246,.06) 0%,transparent 50%);pointer-events:none;z-index:0;animation:bgPulse 8s ease-in-out infinite alternate}
-@keyframes bgPulse{0%{opacity:.6}100%{opacity:1}}
-.container{max-width:900px;margin:0 auto;padding:20px;position:relative;z-index:1}
-.hero{text-align:center;padding:60px 0 40px}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.25);border-radius:40px;padding:6px 16px;font-size:.75rem;color:var(--accent2);font-weight:600;letter-spacing:.05em;margin-bottom:20px}
-.hero-badge svg{width:14px;height:14px;fill:var(--accent2)}
-.hero h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:12px;letter-spacing:-.03em;background:linear-gradient(135deg,#fff 0%,#a5b4fc 50%,#6366f1 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero p{font-size:1.1rem;color:var(--text2);max-width:500px;margin:0 auto;line-height:1.6}
-.input-section{margin:0 auto 40px;max-width:700px}
-.input-box{position:relative;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:6px;transition:all .3s;box-shadow:var(--shadow)}
-.input-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.15),var(--shadow)}
-.input-main{display:flex;align-items:center;gap:8px}
-.input-main textarea{flex:1;background:transparent;border:none;color:var(--text);font-size:1rem;font-family:inherit;padding:16px 4px 16px 16px;resize:none;outline:none;min-height:56px;max-height:160px;line-height:1.5}
-.input-main textarea::placeholder{color:var(--text3)}
-.gen-btn{background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;border:none;border-radius:14px;padding:14px 28px;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap;font-family:inherit;flex-shrink:0}
-.gen-btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(99,102,241,.4)}
-.gen-btn:active{transform:translateY(0)}
-.gen-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.gen-btn.loading{pointer-events:none;opacity:.7}
-.input-meta{display:flex;justify-content:space-between;align-items:center;padding:8px 16px 12px;font-size:.75rem;color:var(--text3)}
-.input-meta kbd{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.7rem;font-family:inherit}
-.examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:center}
-.ex-chip{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:.8rem;color:var(--text2);cursor:pointer;transition:all .2s;font-family:inherit}
-.ex-chip:hover{border-color:var(--accent);color:var(--accent2);background:rgba(99,102,241,.08)}
-.settings-row{display:flex;gap:10px;margin:0 auto 30px;max-width:700px;flex-wrap:wrap;justify-content:center}
-.setting-pill{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 14px;cursor:pointer;transition:all .2s}
-.setting-pill:hover{border-color:var(--accent)}
-.setting-pill select{background:transparent;border:none;color:var(--text2);font-size:.8rem;font-family:inherit;cursor:pointer;outline:none;appearance:none;-webkit-appearance:none;padding-right:14px}
-.setting-pill select option{background:var(--bg3);color:var(--text)}
-.setting-label{font-size:.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
-.setting-pill::after{content:'▾';position:absolute;right:10px;bottom:8px;color:var(--text3);font-size:.6rem;pointer-events:none}
-.output-section{margin-top:10px;animation:fadeUp .5s ease}
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.output-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px}
-.output-header h2{font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:8px}
-.output-header h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.output-actions{display:flex;gap:8px}
-.output-actions button{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 12px;color:var(--text2);font-size:.75rem;font-family:inherit;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:4px}
-.output-actions button:hover{border-color:var(--accent);color:var(--accent2)}
-.style-info{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:16px;font-size:.8rem}
-.style-info .tag{display:flex;align-items:center;gap:4px}
-.style-info .tag-label{color:var(--text3)}
-.style-info .tag-value{color:var(--accent2);font-weight:600}
-.style-info .tag-icon{font-size:1rem}
-.scenes-grid{display:flex;flex-direction:column;gap:14px}
-.scene-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .3s}
-.scene-card:hover{border-color:rgba(99,102,241,.3);box-shadow:0 4px 20px rgba(0,0,0,.3)}
-.scene-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(99,102,241,.04);border-bottom:1px solid var(--border)}
-.scene-num{font-size:.7rem;font-weight:700;color:var(--accent2);background:rgba(99,102,241,.15);padding:3px 10px;border-radius:20px;letter-spacing:.05em}
-.scene-title{font-size:.85rem;font-weight:600;color:var(--text);flex:1;margin:0 12px}
-.scene-copy{background:transparent;border:1px solid var(--border);border-radius:6px;padding:4px 10px;color:var(--text3);font-size:.7rem;cursor:pointer;transition:all .2s;font-family:inherit}
-.scene-copy:hover{border-color:var(--accent);color:var(--accent2)}
-.scene-copy.copied{border-color:var(--green);color:var(--green)}
+:root{
+  --bg:#0a0a0b;--bg2:#111113;--bg3:#18181b;--surface:#1a1a1f;--surface2:#222228;
+  --border:#2a2a32;--border2:#333340;
+  --text:#f4f4f5;--text2:#a1a1aa;--text3:#71717a;
+  --accent:#e4e4e7;--accent2:#fafafa;
+  --violet:#8b5cf6;--violet2:#a78bfa;--violet-dim:rgba(139,92,246,.12);
+  --green:#22c55e;--radius:14px;
+}
+html{font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;overflow-x:hidden}
+
+/* Layout */
+.page{max-width:720px;margin:0 auto;padding:0 24px}
+
+/* Nav */
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;opacity:0;animation:fadeDown .6s ease forwards}
+.nav-logo{font-size:1rem;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.nav-logo .dot{width:6px;height:6px;border-radius:50%;background:var(--violet)}
+.nav-links{display:flex;gap:24px}
+.nav-links a{font-size:.82rem;color:var(--text3);text-decoration:none;transition:color .2s;font-weight:500}
+.nav-links a:hover{color:var(--text)}
+
+/* Hero */
+.hero{text-align:center;padding:80px 0 48px;opacity:0;animation:fadeUp .8s ease .1s forwards}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;color:var(--violet2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px;background:var(--violet-dim);padding:5px 14px;border-radius:20px;border:1px solid rgba(139,92,246,.2)}
+.hero h1{font-size:clamp(2.4rem,6vw,3.6rem);font-weight:800;line-height:1.05;letter-spacing:-.04em;margin-bottom:16px}
+.hero h1 span{background:linear-gradient(135deg,var(--violet2),#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.05rem;color:var(--text2);max-width:440px;margin:0 auto;line-height:1.6;font-weight:400}
+
+/* Input */
+.input-area{margin:0 auto 32px;max-width:620px;opacity:0;animation:fadeUp .8s ease .25s forwards}
+.input-wrap{position:relative;background:var(--bg2);border:1px solid var(--border);border-radius:16px;transition:all .3s ease;overflow:hidden}
+.input-wrap:focus-within{border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,241,.1),0 8px 32px rgba(0,0,0,.3)}
+.input-row{display:flex;align-items:flex-end;padding:4px}
+.input-row textarea{flex:1;background:transparent;border:none;color:var(--text);font-size:.95rem;font-family:inherit;padding:14px 6px 14px 18px;resize:none;outline:none;line-height:1.5;max-height:120px;min-height:48px;font-weight:400}
+.input-row textarea::placeholder{color:var(--text3);font-weight:400}
+.send-btn{width:44px;height:44px;border-radius:12px;border:none;background:var(--text);color:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin:4px;transition:all .15s ease}
+.send-btn:hover{background:var(--accent2);transform:scale(1.04)}
+.send-btn:active{transform:scale(.96)}
+.send-btn:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.send-btn svg{width:18px;height:18px}
+.input-hint{display:flex;justify-content:space-between;align-items:center;padding:6px 18px 12px;font-size:.7rem;color:var(--text3)}
+.input-hint kbd{font-family:'JetBrains Mono',monospace;background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:0 5px;font-size:.65rem}
+
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:40px;opacity:0;animation:fadeUp .8s ease .35s forwards}
+.chip{background:transparent;border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:.78rem;color:var(--text2);cursor:pointer;transition:all .2s;font-family:inherit;font-weight:500}
+.chip:hover{border-color:var(--border2);color:var(--text);background:var(--bg3)}
+
+/* Settings bar */
+.settings{display:none;align-items:center;justify-content:center;gap:12px;margin-bottom:32px;flex-wrap:wrap}
+.settings.visible{display:flex;animation:fadeUp .4s ease}
+.sel{position:relative;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:7px 28px 7px 12px;font-size:.78rem;color:var(--text2);font-family:inherit;cursor:pointer;outline:none;appearance:none;-webkit-appearance:none;transition:border-color .2s}
+.sel:hover,.sel:focus{border-color:var(--border2)}
+.sel option{background:var(--bg3);color:var(--text)}
+.sel-wrap{position:relative}
+.sel-wrap::after{content:'';position:absolute;right:10px;top:50%;transform:translateY(-50%);width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:4px solid var(--text3);pointer-events:none}
+
+/* Output */
+.output{animation:fadeUp .5s ease}
+.out-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+.out-title{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+.out-title .live{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(34,197,94,.4);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.out-actions{display:flex;gap:6px}
+.out-btn{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:6px 12px;color:var(--text3);font-size:.72rem;font-family:inherit;cursor:pointer;transition:all .2s;font-weight:500}
+.out-btn:hover{border-color:var(--border2);color:var(--text2)}
+
+/* Meta pills */
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.meta-pill{font-size:.72rem;color:var(--text3);background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:6px}
+.meta-pill .label{color:var(--text3);font-weight:400}
+.meta-pill .val{color:var(--text2);font-weight:500;font-family:'JetBrains Mono',monospace;font-size:.7rem}
+
+/* Scene cards */
+.scenes{display:flex;flex-direction:column;gap:12px;margin-bottom:80px}
+.scene{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .25s ease}
+.scene:hover{border-color:var(--border2);transform:translateY(-1px);box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.scene-head{display:flex;align-items:center;padding:12px 16px;gap:12px;border-bottom:1px solid var(--border)}
+.scene-idx{font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:500;color:var(--violet2);background:var(--violet-dim);padding:3px 9px;border-radius:6px;letter-spacing:.03em;flex-shrink:0}
+.scene-name{font-size:.82rem;font-weight:600;color:var(--text);flex:1}
+.scene-copy{background:transparent;border:1px solid var(--border);border-radius:6px;padding:4px 10px;color:var(--text3);font-size:.68rem;cursor:pointer;transition:all .15s;font-family:inherit;font-weight:500}
+.scene-copy:hover{border-color:var(--violet);color:var(--violet2)}
+.scene-copy.done{border-color:var(--green);color:var(--green)}
 .scene-body{padding:16px}
-.scene-prompt{font-size:.85rem;color:var(--text);line-height:1.7;background:var(--bg);border-radius:8px;padding:14px;border:1px solid var(--border);font-family:'SF Mono','Fira Code',monospace;white-space:pre-wrap;word-break:break-word}
-.copy-all-bar{position:sticky;bottom:20px;z-index:10;margin-top:24px}
-.copy-all-btn{width:100%;background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;border:none;border-radius:14px;padding:16px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;box-shadow:0 8px 32px rgba(99,102,241,.3);display:flex;align-items:center;justify-content:center;gap:8px}
-.copy-all-btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(99,102,241,.4)}
-.copy-all-btn.copied{background:linear-gradient(135deg,var(--green),#16a34a)}
-.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 20px;font-size:.85rem;color:var(--text);opacity:0;transition:all .3s;z-index:100;pointer-events:none;box-shadow:var(--shadow)}
+.scene-text{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--text2);line-height:1.75;background:var(--bg);border-radius:10px;padding:14px 16px;border:1px solid var(--border);white-space:pre-wrap;word-break:break-word}
+
+/* Copy all bar */
+.copy-bar{position:sticky;bottom:24px;z-index:10;margin-top:24px}
+.copy-all{width:100%;background:var(--text);color:var(--bg);border:none;border-radius:14px;padding:16px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;letter-spacing:-.01em}
+.copy-all:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.copy-all:active{transform:translateY(0)}
+.copy-all.done{background:var(--green)}
+
+/* Toast */
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 20px;font-size:.82rem;color:var(--text);opacity:0;transition:all .3s;z-index:100;pointer-events:none;font-weight:500;backdrop-filter:blur(12px)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.api-toggle{display:flex;align-items:center;gap:8px;margin:0 auto 20px;max-width:700px;justify-content:center;font-size:.8rem;color:var(--text3)}
-.api-toggle label{cursor:pointer;display:flex;align-items:center;gap:6px}
-.api-toggle input[type=checkbox]{accent-color:var(--accent)}
-.api-toggle .status{font-size:.7rem;padding:2px 8px;border-radius:10px}
-.api-toggle .status.online{background:rgba(34,197,94,.15);color:var(--green)}
-.api-toggle .status.offline{background:rgba(239,68,68,.15);color:var(--red)}
-.footer{text-align:center;padding:40px 0 30px;font-size:.75rem;color:var(--text3)}
-.footer a{color:var(--accent2);text-decoration:none}
-@media(max-width:600px){
-.container{padding:12px}
-.hero{padding:40px 0 24px}
-.hero h1{font-size:1.8rem}
-.input-main textarea{font-size:.9rem;padding:12px 4px 12px 12px}
-.gen-btn{padding:12px 20px;font-size:.85rem}
-.scene-prompt{font-size:.8rem;padding:10px}
-.style-info{gap:10px;padding:10px 14px}
-.output-header{flex-direction:column;align-items:flex-start}
+
+/* Footer */
+.footer{text-align:center;padding:40px 0 32px;font-size:.7rem;color:var(--text3);font-weight:400}
+.footer a{color:var(--text2);text-decoration:none}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+
+/* Loading dots */
+.loading-dots{display:inline-flex;gap:4px;align-items:center}
+.loading-dots span{width:5px;height:5px;border-radius:50%;background:var(--text3);animation:bounce .6s ease infinite}
+.loading-dots span:nth-child(2){animation-delay:.15s}
+.loading-dots span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* Mobile */
+@media(max-width:640px){
+.page{padding:0 16px}
+.hero{padding:56px 0 32px}
+.hero h1{font-size:2rem}
+.hero p{font-size:.95rem}
+.chip{font-size:.72rem;padding:5px 11px}
+.scene-text{font-size:.72rem;padding:10px 12px}
+.out-header{flex-direction:column;align-items:flex-start}
 }
 </style>
 </head>
 <body>
-<div class="container">
-  <div class="hero">
-    <div class="hero-badge">
-      <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-      VIDEOCONSIST v2.0
+
+<div class="page">
+  <nav>
+    <div class="nav-logo"><div class="dot"></div>VideoConsist</div>
+    <div class="nav-links">
+      <a href="#" onclick="toggleSettings(event)">Settings</a>
     </div>
-    <h1>Ketik Ide,<br>Dapat Video Konsisten</h1>
-    <p>Satu kalimat → prompt video multi-scene yang konsisten. Tanpa ribet, tanpa API key.</p>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-tag">Prompt Generator</div>
+    <h1>One line.<br><span>Perfect video.</span></h1>
+    <p>Ketik ide sederhana. Dapatkan prompt video multi-scene yang konsisten dan siap pakai.</p>
   </div>
 
-  <div class="input-section">
-    <div class="input-box">
-      <div class="input-main">
-        <textarea id="userInput" placeholder="Contoh: kucing berjalan di atas air..." rows="1"></textarea>
-        <button class="gen-btn" id="genBtn" onclick="generate()">
-          <span class="btn-text">Generate ✦</span>
+  <div class="input-area">
+    <div class="input-wrap">
+      <div class="input-row">
+        <textarea id="inp" placeholder="Contoh: kucing berjalan di atas air..." rows="1"></textarea>
+        <button class="send-btn" id="sendBtn" onclick="run()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         </button>
       </div>
-      <div class="input-meta">
-        <span id="charCount">0 / 500</span>
-        <span><kbd>Enter</kbd> untuk generate</span>
+      <div class="input-hint">
+        <span id="count">0</span>
+        <span><kbd>Enter</kbd> to generate</span>
       </div>
     </div>
-    <div class="examples">
-      <button class="ex-chip" onclick="fillExample(this)">🐱 kucing berjalan di air</button>
-      <button class="ex-chip" onclick="fillExample(this)">🌌 astronot di hutan ajaib</button>
-      <button class="ex-chip" onclick="fillExample(this)">☕ kopi dituang slow motion</button>
-      <button class="ex-chip" onclick="fillExample(this)">🏙️ kota futuristik hujan neon</button>
-      <button class="ex-chip" onclick="fillExample(this)">🌸 gadis menari di hujan sakura</button>
-      <button class="ex-chip" onclick="fillExample(this)">🔥 naga terbang di atas gunung</button>
-    </div>
   </div>
 
-  <div class="api-toggle">
-    <label>
-      <input type="checkbox" id="aiToggle" checked>
-      ✨ AI Enhancement
-    </label>
-    <span class="status" id="apiStatus">checking...</span>
+  <div class="chips" id="chips">
+    <button class="chip" onclick="fill(this)">kucing berjalan di air</button>
+    <button class="chip" onclick="fill(this)">astronot di hutan ajaib</button>
+    <button class="chip" onclick="fill(this)">kopi dituang slow motion</button>
+    <button class="chip" onclick="fill(this)">kota futuristik hujan neon</button>
+    <button class="chip" onclick="fill(this)">gadis menari sakura</button>
+    <button class="chip" onclick="fill(this)">naga terbang gunung</button>
   </div>
 
-  <div class="settings-row">
-    <div class="setting-pill">
-      <span class="setting-label">🎨 Gaya</span>
-      <select id="styleSelect">
-        <option value="auto">Auto Detect</option>
-        <option value="cinematic">Cinematic</option>
-        <option value="anime">Anime</option>
-        <option value="realistic">Realistic</option>
-        <option value="3d">3D Render</option>
-        <option value="watercolor">Watercolor</option>
-        <option value="pixel">Pixel Art</option>
-      </select>
-    </div>
-    <div class="setting-pill">
-      <span class="setting-label">🎬 Scene</span>
-      <select id="sceneCount">
-        <option value="4">4 Scene</option>
-        <option value="6" selected>6 Scene</option>
-        <option value="8">8 Scene</option>
-      </select>
-    </div>
-    <div class="setting-pill">
-      <span class="setting-label">📐 Ratio</span>
-      <select id="ratioSelect">
-        <option value="16:9">16:9 Landscape</option>
-        <option value="9:16">9:16 Portrait</option>
-        <option value="1:1">1:1 Square</option>
-      </select>
-    </div>
+  <div class="settings" id="settings">
+    <div class="sel-wrap"><select class="sel" id="sStyle"><option value="auto">Auto Style</option><option value="cinematic">Cinematic</option><option value="anime">Anime</option><option value="realistic">Realistic</option><option value="3d">3D Render</option><option value="watercolor">Watercolor</option></select></div>
+    <div class="sel-wrap"><select class="sel" id="sCount"><option value="4">4 Scenes</option><option value="6" selected>6 Scenes</option><option value="8">8 Scenes</option></select></div>
+    <div class="sel-wrap"><select class="sel" id="sRatio"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select></div>
   </div>
 
-  <div id="output" class="output-section" style="display:none"></div>
+  <div id="output"></div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const API = 'https://text.pollinations.ai/openai';
-const MODEL = 'openai-fast';
-let apiOnline = false;
+const $ = s => document.getElementById(s);
+const inp = $('inp'), sendBtn = $('sendBtn'), out = $('output'), toastEl = $('toast');
 
-// Check API status on load
-async function checkAPI() {
-  const el = document.getElementById('apiStatus');
-  try {
-    const ctrl = new AbortController();
-    setTimeout(() => ctrl.abort(), 8000);
-    const res = await fetch(API, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: ctrl.signal,
-      body: JSON.stringify({ model: MODEL, messages: [{ role: 'user', content: 'hi' }], max_tokens: 5 })
-    });
-    if (res.ok) {
-      apiOnline = true;
-      el.className = 'status online';
-      el.textContent = '✨ AI Ready';
-    } else {
-      apiOnline = false;
-      el.className = 'status offline';
-      el.textContent = '⚠️ Rate Limited';
-    }
-  } catch {
-    apiOnline = false;
-    el.className = 'status offline';
-    el.textContent = '❌ Offline';
-  }
-}
-checkAPI();
+inp.addEventListener('input', () => {
+  inp.style.height = 'auto';
+  inp.style.height = Math.min(inp.scrollHeight, 120) + 'px';
+  $('count').textContent = inp.value.length;
+});
+inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); run(); }});
 
-const SYSTEM_PROMPT = `You are a professional AI video prompt engineer. Given a simple user idea, generate consistent multi-scene video prompts.
+function fill(el) { inp.value = el.textContent; inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 120) + 'px'; $('count').textContent = inp.value.length; inp.focus(); }
+function toggleSettings(e) { e.preventDefault(); $('settings').classList.toggle('visible'); }
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
-RULES:
-1. CHARACTER LOCK: Describe the main subject in extreme detail. Use EXACT SAME description in every scene.
-2. STYLE ANCHOR: Pick ONE visual style and use it identically in every scene.
-3. CAMERA: Use professional cinematography terms.
-4. ENVIRONMENT: Keep the world consistent across scenes.
-5. ACTION VARIATION: Only the ACTION changes between scenes.
-
-OUTPUT FORMAT (strict JSON):
-{
-  "title": "short title",
-  "character": "detailed character description (50-80 words)",
-  "style": "style with visual keywords",
-  "camera": "default camera setup",
-  "environment": "default environment",
-  "scenes": [
-    {
-      "id": 1,
-      "name": "scene name (2-4 words)",
-      "prompt": "FULL prompt: style + character + camera + action + environment + lighting. 80-150 words. Production-ready for Kling/Veo/Sora."
-    }
-  ]
-}
-
-Generate EXACTLY the requested number of scenes. Each prompt 80-150 words. Respond ONLY with valid JSON.`;
-
-// ========== LOCAL TEMPLATE ENGINE (NO API NEEDED) ==========
-
+// --- Local Template Engine ---
 const STYLES = {
-  auto: null,
-  cinematic: { name: 'Cinematic', keywords: 'cinematic, 4K, shallow depth of field, film grain, anamorphic lens flare, color grading', lighting: 'dramatic volumetric lighting, golden hour warmth' },
-  anime: { name: 'Anime', keywords: 'anime style, cel-shaded, vibrant colors, Studio Ghibli inspired, detailed backgrounds', lighting: 'soft ambient glow, anime-style light rays' },
-  realistic: { name: 'Realistic', keywords: 'photorealistic, ultra-detailed, 8K resolution, RAW photo quality, natural textures', lighting: 'natural lighting, soft shadows, real-world illumination' },
-  '3d': { name: '3D Render', keywords: '3D render, Pixar style, subsurface scattering, ambient occlusion, soft shadows', lighting: 'studio three-point lighting, soft diffused' },
-  watercolor: { name: 'Watercolor', keywords: 'watercolor painting style, soft edges, paper texture, bleeding colors, artistic', lighting: 'soft watercolor wash, translucent layers' },
-  pixel: { name: 'Pixel Art', keywords: 'pixel art, 16-bit retro style, limited palette, crisp pixels, nostalgic', lighting: 'retro CRT glow, pixel-perfect shadows' }
+  cinematic: { kw: 'cinematic, 4K, shallow depth of field, film grain, anamorphic lens flare, color grading', lt: 'dramatic volumetric lighting, golden hour warmth' },
+  anime: { kw: 'anime style, cel-shaded, vibrant colors, Studio Ghibli inspired, detailed backgrounds', lt: 'soft ambient glow, anime light rays' },
+  realistic: { kw: 'photorealistic, ultra-detailed, 8K, RAW photo quality, natural textures', lt: 'natural lighting, soft shadows' },
+  '3d': { kw: '3D render, Pixar style, subsurface scattering, ambient occlusion', lt: 'studio three-point lighting' },
+  watercolor: { kw: 'watercolor painting, soft edges, paper texture, bleeding colors', lt: 'soft wash, translucent layers' }
 };
 
-const CAMERAS = [
-  'slow dolly forward, eye-level angle, 35mm lens',
-  'smooth tracking shot from left to right, medium shot, 50mm lens',
-  'static wide shot, slight low angle, 24mm lens',
-  'orbiting shot 180 degrees around subject, medium close-up, 85mm lens',
-  'crane shot descending from above, bird\'s eye to eye-level, 35mm lens',
-  'handheld following shot, over-the-shoulder, 40mm lens',
-  'slow zoom in from wide to close-up, eye-level, 50mm lens',
-  'steadicam floating alongside subject, profile view, 35mm lens'
+const CAMS = [
+  'slow dolly forward, eye-level, 35mm',
+  'tracking shot left to right, medium, 50mm',
+  'static wide, slight low angle, 24mm',
+  'orbit 180 degrees, close-up, 85mm',
+  'crane descending, bird eye to eye-level, 35mm',
+  'handheld follow, over-shoulder, 40mm',
+  'slow zoom in, eye-level, 50mm',
+  'steadicam profile view, 35mm'
 ];
 
-const SHOTS = ['extreme wide shot', 'wide shot', 'medium shot', 'medium close-up', 'close-up', 'extreme close-up'];
+const SHOTS = ['extreme wide shot','wide shot','medium shot','medium close-up','close-up','extreme close-up'];
 
-function detectLanguage(text) {
-  const idWords = ['di','yang','dan','ini','itu','dengan','untuk','dari','ke','pada','adalah','akan','oleh','juga','sudah','bisa','tidak','ada','seperti','lebih','sangat','atau','tetapi','karena','jika','maka','serta','hanya','baru','lagi','sedang','lagi','masih','telah','mereka','dia','kami','kita','aku','kamu','mereka'];
-  const words = text.toLowerCase().split(/\s+/);
-  const idCount = words.filter(w => idWords.includes(w)).length;
-  return idCount > words.length * 0.2 ? 'id' : 'en';
-}
-
-function detectSubject(idea) {
-  const lower = idea.toLowerCase();
-  // Common patterns
-  const patterns = [
-    { match: /kucing|cat/i, subject: 'cat', detail: 'A domestic cat with soft fluffy fur, bright expressive eyes, small pink nose, whiskers, and a long graceful tail' },
-    { match: /anjing|dog/i, subject: 'dog', detail: 'A loyal dog with glossy coat, warm brown eyes, floppy ears, wagging tail, and a friendly expression' },
-    { match: /astronot|astronaut/i, subject: 'astronaut', detail: 'An astronaut in a white spacesuit with reflective gold visor, mission patches, oxygen tubes, and boots' },
-    { match: /naga|dragon/i, subject: 'dragon', detail: 'A majestic dragon with iridescent scales, powerful wings, glowing eyes, sharp horns, and smoke curling from nostrils' },
-    { match: /gadis|girl|wanita|woman/i, subject: 'girl', detail: 'A young woman with flowing hair, expressive eyes, graceful posture, wearing elegant contemporary clothing' },
-    { match: /pria|boy|man|laki/i, subject: 'man', detail: 'A young man with tousled hair, sharp jawline, confident expression, wearing modern casual clothing' },
-    { match: /mobil|car/i, subject: 'car', detail: 'A sleek modern car with glossy paint, chrome details, LED headlights, spinning wheels, and reflective surface' },
-    { match: /robot/i, subject: 'robot', detail: 'A humanoid robot with metallic body, glowing LED joints, articulated limbs, expressive optical sensors, and sleek design' },
-    { match: /bunga|flower/i, subject: 'flower', detail: 'A beautiful flower with delicate petals, vivid colors, dewdrops on surface, green stem, and soft texture' },
-    { match: /ikan|fish/i, subject: 'fish', detail: 'A colorful tropical fish with shimmering scales, flowing fins, bright patterns, and smooth swimming motion' },
-    { match: /burung|bird/i, subject: 'bird', detail: 'A graceful bird with colorful feathers, spread wings, delicate beak, and bright intelligent eyes' },
-    { match: /kupu|butterfly/i, subject: 'butterfly', detail: 'A butterfly with intricate wing patterns, translucent wings, delicate antennae, and graceful fluttering flight' },
-    { match: /awan|cloud/i, subject: 'cloud', detail: 'A fluffy cumulus cloud with soft cotton-like texture, white and gray tones, floating majestically' },
-    { match: /api|fire/i, subject: 'fire', detail: 'Dancing flames with orange, red, and blue core, glowing embers, heat distortion, and smoke wisps' },
-    { match: /air|water/i, subject: 'water', detail: 'Crystal clear water with caustic light patterns, gentle ripples, reflective surface, and transparent depth' }
+function detect(idea) {
+  const l = idea.toLowerCase();
+  const subs = [
+    {m:/kucing|cat/i, d:'A fluffy domestic cat with soft fur, bright green eyes, small pink nose, white chest patch, graceful tail'},
+    {m:/anjing|dog/i, d:'A loyal dog with glossy brown coat, warm eyes, floppy ears, wagging tail'},
+    {m:/astronot|astronaut/i, d:'An astronaut in white spacesuit, gold reflective visor, mission patches, oxygen tubes'},
+    {m:/naga|dragon/i, d:'A majestic dragon with iridescent scales, powerful wings, glowing amber eyes, sharp horns'},
+    {m:/gadis|girl|wanita/i, d:'A young woman with flowing dark hair, expressive eyes, graceful posture, elegant dress'},
+    {m:/pria|man|boy/i, d:'A young man with tousled hair, sharp jawline, confident look, modern casual wear'},
+    {m:/mobil|car/i, d:'A sleek sports car with glossy metallic paint, LED headlights, chrome details'},
+    {m:/robot/i, d:'A humanoid robot with polished metallic body, glowing blue LED joints, expressive optical sensors'},
+    {m:/ikan|fish/i, d:'A colorful tropical fish with shimmering scales, flowing fins, bright patterns'},
+    {m:/kupu|butterfly/i, d:'A butterfly with intricate wing patterns, translucent wings, delicate antennae'},
   ];
+  const sub = subs.find(s => s.m.test(l)) || {d:'The main subject with distinctive features, clear form, detailed texture'};
 
-  for (const p of patterns) {
-    if (p.match.test(lower)) return p;
-  }
-
-  // Fallback: extract the main noun
-  return { subject: 'subject', detail: 'The main subject with distinctive features, clear form, and detailed texture' };
-}
-
-function detectAction(idea) {
-  const lower = idea.toLowerCase();
-  const actions = [
-    { match: /berjalan|walking|berjalan/i, action: 'walking gracefully with steady rhythm, each step deliberate and fluid' },
-    { match: /terbang|flying|terbang/i, action: 'soaring through the air with wings spread wide, gliding effortlessly' },
-    { match: /menari|dancing|menari/i, action: 'dancing with elegant movements, spinning and flowing rhythmically' },
-    { match: /berlari|running/i, action: 'running swiftly with dynamic motion, hair and clothes flowing in the wind' },
-    { match: /berenang|swimming/i, action: 'swimming through water with smooth strokes, bubbles trailing behind' },
-    { match: /melompat|jumping/i, action: 'jumping high into the air with explosive energy, suspended at the peak' },
-    { match: /dituang|pouring|tuang/i, action: 'being poured in slow motion, liquid cascading in a beautiful stream' },
-    { match: /makan|eating/i, action: 'eating with satisfying bites, savoring each mouthful' },
-    { match: /tidur|sleeping/i, action: 'sleeping peacefully, gentle breathing rhythm, relaxed posture' },
-    { match: /berbicara|talking|bicara/i, action: 'speaking expressively with animated gestures and facial expressions' },
-    { match: /menulis|writing/i, action: 'writing carefully, hand moving across the surface with focused precision' },
-    { match: /membaca|reading/i, action: 'reading intently, eyes scanning pages, turning pages gently' },
-    { match: /menangis|crying/i, action: 'crying with tears streaming down, emotional expression, trembling lip' },
-    { match: /tertawa|laughing/i, action: 'laughing joyfully, head tilted back, genuine happiness radiating' },
-    { match: /menatap|staring|looking|memandang/i, action: 'gazing intently with focused eyes, contemplative expression' },
-    { match: /hujan|rain/i, action: 'rain falling steadily, droplets splashing on surfaces, wet glistening environment' }
+  const acts = [
+    {m:/berjalan|walk/i, a:'walking gracefully with steady rhythm, each step fluid'},
+    {m:/terbang|fly/i, a:'soaring through air, wings spread wide, gliding effortlessly'},
+    {m:/menari|dance/i, a:'dancing with elegant movements, spinning and flowing'},
+    {m:/berlari|run/i, a:'running swiftly, hair and clothes flowing in wind'},
+    {m:/berenang|swim/i, a:'swimming with smooth strokes, bubbles trailing'},
+    {m:/melompat|jump/i, a:'jumping high, explosive energy, suspended at peak'},
+    {m:/dituang|pour/i, a:'being poured in slow motion, liquid cascading beautifully'},
+    {m:/hujan|rain/i, a:'rain falling steadily, droplets splashing, wet glistening surfaces'},
   ];
+  const act = (acts.find(a => a.m.test(l)) || {a:'performing the action with natural fluid motion'}).a;
 
-  for (const a of actions) {
-    if (a.match.test(lower)) return a.action;
-  }
-  return 'performing the main action described, with natural fluid motion';
-}
-
-function detectEnvironment(idea) {
-  const lower = idea.toLowerCase();
   const envs = [
-    { match: /air|water|laut|ocean|sungai|river|danau|lake/i, env: 'a vast body of crystal-clear water with gentle ripples reflecting the sky, wet glistening surfaces' },
-    { match: /hutan|forest/i, env: 'a lush forest with towering ancient trees, dappled sunlight through canopy, moss-covered ground, and misty atmosphere' },
-    { match: /kota|city/i, env: 'a modern cityscape with towering skyscrapers, neon lights reflecting on wet streets, and bustling urban energy' },
-    { match: /ruang angkasa|space/i, env: 'deep space with countless stars, nebula clouds, and the vast cosmic void stretching infinitely' },
-    { match: /gunung|mountain/i, env: 'a majestic mountain range with snow-capped peaks, misty valleys, and dramatic rocky terrain' },
-    { match: /pantai|beach/i, env: 'a pristine tropical beach with white sand, turquoise waves, palm trees swaying in the breeze' },
-    { match: /gurun|desert/i, env: 'an endless desert with golden sand dunes, heat shimmer, and a blazing sun on the horizon' },
-    { match: /salju|snow/i, env: 'a winter wonderland with pristine white snow, frost-covered trees, and cold misty breath in the air' },
-    { match: /cafe|kafe|kedai/i, env: 'a cozy café interior with warm ambient lighting, wooden furniture, steam rising from cups, and soft background atmosphere' },
-    { match: /futuristik|futuristic|cyberpunk/i, env: 'a futuristic cyberpunk city with holographic billboards, flying vehicles, neon-drenched streets, and rain falling through artificial light' },
-    { match: /ajaib|magical|magic/i, env: 'a magical realm with floating islands, bioluminescent plants, sparkling particles in the air, and ethereal mist' },
-    { match: /sakura|cherry/i, env: 'a serene Japanese garden with cherry blossom trees in full bloom, pink petals drifting in the gentle breeze, and a stone path' }
+    {m:/air|water|laut/i, e:'crystal-clear water with gentle ripples, reflective surface, caustic light patterns'},
+    {m:/hutan|forest/i, e:'lush ancient forest, dappled sunlight through canopy, mossy ground, misty atmosphere'},
+    {m:/kota|city/i, e:'modern cityscape with skyscrapers, neon reflections on wet streets'},
+    {m:/angkasa|space/i, e:'deep space with stars, nebula clouds, cosmic void'},
+    {m:/gunung|mountain/i, e:'snow-capped mountain peaks, misty valleys, dramatic rocky terrain'},
+    {m:/pantai|beach/i, e:'pristine tropical beach, white sand, turquoise waves, palm trees'},
+    {m:/ajaib|magical/i, e:'magical realm, floating islands, bioluminescent plants, ethereal mist'},
+    {m:/sakura/i, e:'Japanese garden, cherry blossoms in bloom, pink petals drifting'},
+    {m:/futuristik|neon|cyberpunk/i, e:'futuristic cyberpunk city, holographic billboards, neon-drenched rain'},
+    {m:/cafe|kopi|coffee/i, e:'cozy cafe interior, warm lighting, wooden surfaces, steam rising'},
   ];
+  const env = (envs.find(e => e.m.test(l)) || {e:'beautifully composed environment with complementary lighting'}).e;
 
-  for (const e of envs) {
-    if (e.match.test(lower)) return e.env;
-  }
-  return 'a beautifully composed environment with complementary lighting and atmospheric depth';
+  return {sub, act, env};
 }
 
-function detectStyle(idea) {
-  const lower = idea.toLowerCase();
-  if (/anime|kartun|cartoon/i.test(lower)) return 'anime';
-  if (/realistis|realistic|foto|photo/i.test(lower)) return 'realistic';
-  if (/3d|pixar|render/i.test(lower)) return '3d';
-  if (/pixel|retro|8bit|16bit/i.test(lower)) return 'pixel';
-  if (/cat|painting|lukis/i.test(lower)) return 'watercolor';
-  return 'cinematic';
-}
+function localGen(idea, stylePref, count, ratio) {
+  const {sub, act, env} = detect(idea);
+  const sk = stylePref === 'auto' ? 'cinematic' : stylePref;
+  const st = STYLES[sk] || STYLES.cinematic;
 
-function generateLocal(idea, stylePref, sceneCount, ratio) {
-  const lang = detectLanguage(idea);
-  const subject = detectSubject(idea);
-  const action = detectAction(idea);
-  const environment = detectEnvironment(idea);
-  const styleKey = stylePref === 'auto' ? detectStyle(idea) : stylePref;
-  const style = STYLES[styleKey] || STYLES.cinematic;
-
-  // Build consistent character description
-  const character = subject.detail;
-
-  // Scene variations - different camera angles and moments
-  const sceneTemplates = [
-    { name: lang === 'id' ? 'Pembuka' : 'Opening', shot: 0, camIdx: 2, desc: lang === 'id' ? 'Tampilan lebar memperkenalkan dunia' : 'Wide establishing shot introducing the world' },
-    { name: lang === 'id' ? 'Pendekatan' : 'Approach', shot: 1, camIdx: 0, desc: lang === 'id' ? 'Subjek mulai bergerak' : 'Subject begins to move' },
-    { name: lang === 'id' ? 'Detail' : 'Detail', shot: 4, camIdx: 7, desc: lang === 'id' ? 'Close-up detail subjek' : 'Close-up showing intricate details' },
-    { name: lang === 'id' ? 'Aksi Utama' : 'Main Action', shot: 2, camIdx: 1, desc: lang === 'id' ? 'Momen puncak aksi' : 'Peak action moment' },
-    { name: lang === 'id' ? 'Perspektif' : 'Perspective', shot: 1, camIdx: 3, desc: lang === 'id' ? 'Sudut berbeda, aksi berbeda' : 'Different angle, different action' },
-    { name: lang === 'id' ? 'Atmosfer' : 'Atmosphere', shot: 0, camIdx: 4, desc: lang === 'id' ? 'Tampilan sinematik penuh mood' : 'Full cinematic mood shot' },
-    { name: lang === 'id' ? 'Intim' : 'Intimate', shot: 3, camIdx: 6, desc: lang === 'id' ? 'Momen emosional dekat' : 'Emotional close moment' },
-    { name: lang === 'id' ? 'Penutup' : 'Closing', shot: 1, camIdx: 5, desc: lang === 'id' ? 'Tampilan akhir yang memorable' : 'Memorable final shot' }
+  const tmpl = [
+    {n:'Opening', s:0, c:2},
+    {n:'Approach', s:1, c:0},
+    {n:'Detail', s:4, c:7},
+    {n:'Peak Action', s:2, c:1},
+    {n:'New Angle', s:1, c:3},
+    {n:'Atmosphere', s:0, c:4},
+    {n:'Intimate', s:3, c:6},
+    {n:'Closing', s:1, c:5},
   ];
 
   const scenes = [];
-  for (let i = 0; i < sceneCount; i++) {
-    const tmpl = sceneTemplates[i % sceneTemplates.length];
-    const shot = SHOTS[tmpl.shot];
-    const cam = CAMERAS[tmpl.camIdx];
-
-    // Vary action slightly per scene
-    const actionVariations = [
-      action,
-      action.replace(/walking|berjalan/, 'pausing mid-step, looking around'),
-      action.replace(/walking|berjalan/, 'stepping forward cautiously'),
-      action.replace(/walking|berjalan/, 'turning gracefully'),
-      action.replace(/walking|berjalan/, 'accelerating with purpose'),
-      action.replace(/walking|berjalan/, 'coming to a gentle stop'),
-      action.replace(/walking|berjalan/, 'resuming with renewed energy'),
-      action.replace(/walking|berjalan/, 'moving through with determination')
-    ];
-    const sceneAction = actionVariations[i % actionVariations.length];
-
-    const prompt = `${style.keywords}, ${shot}. ${character} ${sceneAction}. ${environment}. ${cam}. ${style.lighting}. Aspect ratio ${ratio}.`;
-
-    scenes.push({
-      id: i + 1,
-      name: tmpl.name,
-      prompt: prompt
-    });
+  for (let i = 0; i < count; i++) {
+    const t = tmpl[i % tmpl.length];
+    const prompt = `${st.kw}, ${SHOTS[t.s]}. ${sub.d} ${act}. ${env}. ${CAMS[t.c]}. ${st.lt}. Aspect ratio ${ratio}.`;
+    scenes.push({ id: i+1, name: t.n, prompt });
   }
 
   return {
     title: idea.charAt(0).toUpperCase() + idea.slice(1),
-    character: character,
-    style: style.keywords,
-    camera: CAMERAS[0],
-    environment: environment,
-    scenes: scenes
+    character: sub.d,
+    style: st.kw,
+    environment: env,
+    scenes
   };
 }
 
-// ========== MAIN GENERATE ==========
+// --- Generate ---
+async function run() {
+  const idea = inp.value.trim();
+  if (!idea) { inp.focus(); return; }
 
-const input = document.getElementById('userInput');
-const genBtn = document.getElementById('genBtn');
-const output = document.getElementById('output');
-const charCount = document.getElementById('charCount');
-const toastEl = document.getElementById('toast');
+  const style = $('sStyle').value;
+  const count = parseInt($('sCount').value);
+  const ratio = $('sRatio').value;
 
-input.addEventListener('input', () => {
-  input.style.height = 'auto';
-  input.style.height = Math.min(input.scrollHeight, 160) + 'px';
-  charCount.textContent = input.value.length + ' / 500';
-});
+  sendBtn.disabled = true;
+  sendBtn.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div>';
+  out.innerHTML = '';
 
-input.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); generate(); }
-});
+  // Hide chips
+  $('chips').style.display = 'none';
 
-function fillExample(el) {
-  const text = el.textContent.replace(/^[^\s]+\s/, '');
-  input.value = text;
-  input.style.height = 'auto';
-  input.style.height = Math.min(input.scrollHeight, 160) + 'px';
-  charCount.textContent = text.length + ' / 500';
-  input.focus();
+  const data = localGen(idea, style, count, ratio);
+  // Small delay for feel
+  await new Promise(r => setTimeout(r, 600));
+
+  render(data, ratio);
+
+  sendBtn.disabled = false;
+  sendBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
 }
 
-async function generate() {
-  const idea = input.value.trim();
-  if (!idea) { input.focus(); return; }
-
-  const useAI = document.getElementById('aiToggle').checked && apiOnline;
-  const style = document.getElementById('styleSelect').value;
-  const sceneCount = parseInt(document.getElementById('sceneCount').value);
-  const ratio = document.getElementById('ratioSelect').value;
-
-  genBtn.classList.add('loading');
-  genBtn.disabled = true;
-  genBtn.innerHTML = '⏳ Generating...';
-  output.style.display = 'none';
-
-  let data;
-
-  if (useAI) {
-    // Try AI first
-    try {
-      const ctrl = new AbortController();
-      setTimeout(() => ctrl.abort(), 30000);
-
-      const res = await fetch(API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: ctrl.signal,
-        body: JSON.stringify({
-          model: MODEL,
-          messages: [
-            { role: 'system', content: SYSTEM_PROMPT },
-            { role: 'user', content: `IDEA: "${idea}"\nSTYLE: ${style === 'auto' ? 'auto-detect' : style}\nSCENES: ${sceneCount}\nRATIO: ${ratio}\n\nGenerate ${sceneCount} consistent video prompts.` }
-          ],
-          temperature: 0.7,
-          max_tokens: 4000,
-          seed: Math.floor(Math.random() * 100000)
-        })
-      });
-
-      const json = await res.json();
-      let content = json.choices?.[0]?.message?.content || '';
-      content = content.replace(/```json\s*/g, '').replace(/```\s*/g, '').trim();
-
-      try {
-        data = JSON.parse(content);
-      } catch {
-        const match = content.match(/\{[\s\S]*\}/);
-        if (match) data = JSON.parse(match[0]);
-        else throw new Error('Invalid JSON');
-      }
-
-      // Ensure correct scene count
-      if (!data.scenes || data.scenes.length < sceneCount) {
-        throw new Error('Not enough scenes');
-      }
-      data.scenes = data.scenes.slice(0, sceneCount);
-
-    } catch (err) {
-      console.warn('AI failed, falling back to local:', err);
-      data = generateLocal(idea, style, sceneCount, ratio);
-      showToast('⚠️ AI rate-limited, menggunakan template lokal');
-    }
-  } else {
-    // Local template engine
-    data = generateLocal(idea, style, sceneCount, ratio);
-  }
-
-  renderOutput(data, idea, ratio, useAI);
-
-  genBtn.classList.remove('loading');
-  genBtn.disabled = false;
-  genBtn.innerHTML = '<span class="btn-text">Generate ✦</span>';
-}
-
-function renderOutput(data, idea, ratio, usedAI) {
-  const source = usedAI ? '✨ AI Enhanced' : '📐 Template';
-
-  let html = `
-    <div class="output-header">
-      <h2><span class="dot"></span> ${escHtml(data.title || idea)}</h2>
-      <div class="output-actions">
-        <span style="font-size:.7rem;color:var(--text3);align-self:center">${source}</span>
-        <button onclick="copyAll()">📋 Copy All</button>
-        <button onclick="downloadJSON()">💾 JSON</button>
-      </div>
+function render(data, ratio) {
+  let h = `<div class="output"><div class="out-header">
+    <div class="out-title"><div class="live"></div>${esc(data.title)}</div>
+    <div class="out-actions">
+      <button class="out-btn" onclick="copyAll()">Copy All</button>
+      <button class="out-btn" onclick="dlJSON()">Export JSON</button>
     </div>
-    <div class="style-info">
-      <div class="tag"><span class="tag-icon">👤</span><span class="tag-label">Karakter:</span><span class="tag-value">${escHtml(data.character || '-')}</span></div>
-      <div class="tag"><span class="tag-icon">🎨</span><span class="tag-label">Gaya:</span><span class="tag-value">${escHtml(data.style || '-')}</span></div>
-      <div class="tag"><span class="tag-icon">🌍</span><span class="tag-label">Lingkungan:</span><span class="tag-value">${escHtml(data.environment || '-')}</span></div>
-    </div>
-    <div class="scenes-grid">
-  `;
+  </div>
+  <div class="meta-row">
+    <div class="meta-pill"><span class="label">Character</span><span class="val">${esc(data.character.substring(0,40))}...</span></div>
+    <div class="meta-pill"><span class="label">Ratio</span><span class="val">${ratio}</span></div>
+  </div>
+  <div class="scenes">`;
 
-  (data.scenes || []).forEach((scene, i) => {
-    html += `
-      <div class="scene-card">
-        <div class="scene-top">
-          <span class="scene-num">SCENE ${String(scene.id || i+1).padStart(2,'0')}</span>
-          <span class="scene-title">${escHtml(scene.name || 'Scene ' + (i+1))}</span>
-          <button class="scene-copy" onclick="copyScene(this, ${i})">📋 Copy</button>
-        </div>
-        <div class="scene-body">
-          <div class="scene-prompt" id="scene-${i}">${escHtml(scene.prompt || '')}</div>
-        </div>
+  data.scenes.forEach((s, i) => {
+    h += `<div class="scene">
+      <div class="scene-head">
+        <span class="scene-idx">${String(s.id).padStart(2,'0')}</span>
+        <span class="scene-name">${esc(s.name)}</span>
+        <button class="scene-copy" onclick="copyOne(this,${i})">Copy</button>
       </div>
-    `;
+      <div class="scene-body"><div class="scene-text" id="sc-${i}">${esc(s.prompt)}</div></div>
+    </div>`;
   });
 
-  html += '</div>';
-  html += `<div class="copy-all-bar"><button class="copy-all-btn" onclick="copyAll()">📋 Copy Semua Prompt</button></div>`;
-
-  output.innerHTML = html;
-  output.style.display = 'block';
-  output.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-  window._videoData = data;
+  h += `</div><div class="copy-bar"><button class="copy-all" onclick="copyAll()">Copy All Prompts</button></div></div>`;
+  out.innerHTML = h;
+  out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  window._d = data;
 }
 
-function escHtml(s) {
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-function copyScene(btn, idx) {
-  const el = document.getElementById('scene-' + idx);
-  navigator.clipboard.writeText(el.textContent).then(() => {
-    btn.textContent = '✅';
-    btn.classList.add('copied');
-    setTimeout(() => { btn.textContent = '📋 Copy'; btn.classList.remove('copied'); }, 1500);
+function copyOne(btn, i) {
+  navigator.clipboard.writeText($('sc-'+i).textContent).then(() => {
+    btn.textContent = 'Done'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1500);
   });
 }
 
 function copyAll() {
-  const data = window._videoData;
-  if (!data) return;
-  let text = `# ${data.title}\n\n`;
-  text += `CHARACTER: ${data.character}\nSTYLE: ${data.style}\nENVIRONMENT: ${data.environment}\n\n---\n\n`;
-  (data.scenes || []).forEach((s, i) => {
-    text += `## SCENE ${String(s.id || i+1).padStart(2,'0')}: ${s.name}\n${s.prompt}\n\n`;
-  });
-  navigator.clipboard.writeText(text).then(() => {
-    showToast('✅ Semua prompt tersalin!');
-    const btn = document.querySelector('.copy-all-btn');
-    btn.classList.add('copied');
-    btn.innerHTML = '✅ Tersalin!';
-    setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = '📋 Copy Semua Prompt'; }, 2000);
+  const d = window._d; if (!d) return;
+  let t = `# ${d.title}\nCHARACTER: ${d.character}\nSTYLE: ${d.style}\nENV: ${d.environment}\n\n`;
+  d.scenes.forEach((s,i) => { t += `## ${String(s.id).padStart(2,'0')}: ${s.name}\n${s.prompt}\n\n`; });
+  navigator.clipboard.writeText(t).then(() => {
+    toast('Copied!');
+    const btn = document.querySelector('.copy-all'); btn.textContent = 'Copied!'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = 'Copy All Prompts'; btn.classList.remove('done'); }, 1500);
   });
 }
 
-function downloadJSON() {
-  const data = window._videoData;
-  if (!data) return;
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+function dlJSON() {
+  const d = window._d; if (!d) return;
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `videoconsist-${Date.now()}.json`;
-  a.click();
-  showToast('💾 JSON tersimpan!');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));
+  a.download = `videoconsist-${Date.now()}.json`; a.click(); toast('Saved!');
 }
 
-function showToast(msg) {
-  toastEl.textContent = msg;
-  toastEl.classList.add('show');
-  setTimeout(() => toastEl.classList.remove('show'), 2500);
-}
+function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); setTimeout(() => toastEl.classList.remove('show'), 2000); }
 </script>
 </body>
 </html>
